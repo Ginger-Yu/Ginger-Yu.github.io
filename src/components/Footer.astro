@@ -1,0 +1,38 @@
+---
+import { SITE, withBase } from '../site.config';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t pure-border py-6 text-sm pure-muted-fg">
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-xs sm:text-sm">
+      © {year} {SITE.author}
+    </p>
+
+    <div class="flex items-center gap-x-3">
+      <a
+        href={withBase('/rss.xml')}
+        aria-label="RSS 订阅"
+        title="RSS 订阅"
+        class="w-8 h-8 rounded-lg flex items-center justify-center pure-muted-fg hover:text-[hsl(var(--primary))] hover:bg-[hsl(var(--muted))] transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11a9 9 0 0 1 9 9"></path>
+          <path d="M4 4a16 16 0 0 1 16 16"></path>
+          <circle cx="5" cy="19" r="1"></circle>
+        </svg>
+      </a>
+      <a
+        href={`mailto:${SITE.email}`}
+        aria-label="发送邮件"
+        title={SITE.email}
+        class="w-8 h-8 rounded-lg flex items-center justify-center pure-muted-fg hover:text-[hsl(var(--primary))] hover:bg-[hsl(var(--muted))] transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>

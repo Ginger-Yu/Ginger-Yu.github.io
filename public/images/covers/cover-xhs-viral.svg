@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDF4F8"/>
+      <stop offset="60%" stop-color="#F5F8FA"/>
+      <stop offset="100%" stop-color="#FBFDFE"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="65%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#659EB9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#659EB9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots1" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#659EB9" fill-opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <rect width="800" height="500" fill="url(#glow1)"/>
+  <rect width="800" height="300" fill="url(#dots1)"/>
+
+  <!-- Upper-half minimalist composition: 3 layered editorial note cards + insight loop -->
+  <!-- Left background card -->
+  <g transform="translate(155 56) rotate(-5)">
+    <rect width="160" height="196" rx="18" fill="#FFFFFF" fill-opacity="0.88" stroke="#CBDCE6" stroke-width="1.5"/>
+    <rect x="18" y="20" width="124" height="72" rx="10" fill="#E6F0F5"/>
+    <rect x="18" y="108" width="90" height="9" rx="4.5" fill="#9BBAC9" fill-opacity="0.6"/>
+    <rect x="18" y="126" width="114" height="7" rx="3.5" fill="#CBDCE6"/>
+    <rect x="18" y="142" width="76" height="7" rx="3.5" fill="#DCE8EF"/>
+  </g>
+
+  <!-- Right background card -->
+  <g transform="translate(495 48) rotate(5)">
+    <rect width="160" height="196" rx="18" fill="#FFFFFF" fill-opacity="0.88" stroke="#CBDCE6" stroke-width="1.5"/>
+    <rect x="18" y="20" width="124" height="72" rx="10" fill="#EDF3F7"/>
+    <circle cx="48" cy="56" r="16" fill="#659EB9" fill-opacity="0.22"/>
+    <path d="M80 48H126M80 62H112" stroke="#659EB9" stroke-width="4" stroke-linecap="round" stroke-opacity="0.5"/>
+    <rect x="18" y="108" width="96" height="9" rx="4.5" fill="#9BBAC9" fill-opacity="0.6"/>
+    <rect x="18" y="126" width="108" height="7" rx="3.5" fill="#CBDCE6"/>
+    <rect x="18" y="142" width="64" height="7" rx="3.5" fill="#DCE8EF"/>
+  </g>
+
+  <!-- Center focal card (viral note + pain-point tags) -->
+  <g transform="translate(298 34)">
+    <rect width="204" height="224" rx="22" fill="#FFFFFF" stroke="#B7D0DE" stroke-width="1.8"/>
+    <rect x="20" y="20" width="164" height="94" rx="14" fill="#E3EFF6"/>
+    <!-- Minimalist graph inside note cover -->
+    <circle cx="72" cy="67" r="20" fill="#659EB9" fill-opacity="0.22" stroke="#517D94" stroke-width="2"/>
+    <circle cx="132" cy="52" r="11" fill="#FFFFFF" stroke="#517D94" stroke-width="1.8"/>
+    <circle cx="136" cy="86" r="9" fill="#FFFFFF" stroke="#659EB9" stroke-width="1.8"/>
+    <path d="M90 61L121 54M90 73L127 84" stroke="#517D94" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Clean lines -->
+    <rect x="20" y="130" width="128" height="10" rx="5" fill="#517D94" fill-opacity="0.72"/>
+    <rect x="20" y="150" width="154" height="7" rx="3.5" fill="#CBDCE6"/>
+    <rect x="20" y="166" width="110" height="7" rx="3.5" fill="#DCE8EF"/>
+
+    <!-- Minimalist engagement pills -->
+    <rect x="20" y="188" width="52" height="20" rx="10" fill="#FDEEEF" stroke="#F5C6CB" stroke-width="1"/>
+    <circle cx="33" cy="198" r="4" fill="#D97782"/>
+    <rect x="42" y="195.5" width="20" height="5" rx="2.5" fill="#D97782" fill-opacity="0.7"/>
+
+    <rect x="80" y="188" width="56" height="20" rx="10" fill="#EBF3F7" stroke="#C5DCE8" stroke-width="1"/>
+    <circle cx="93" cy="198" r="4" fill="#517D94"/>
+    <rect x="102" y="195.5" width="24" height="5" rx="2.5" fill="#517D94" fill-opacity="0.7"/>
+  </g>
+</svg>

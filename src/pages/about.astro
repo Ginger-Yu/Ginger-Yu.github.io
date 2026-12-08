@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../site.config';
+import { getPublishedPosts, formatDate, estimateReadingTime } from '../utils/blog';
+
+const recentPosts = await getPublishedPosts();
+
+const timeline = [
+  {
+    date: '2026.08',
+    title: '达观数据 · 市场内容运营（第一份正式工作）',
+    desc: '进入企业级 AI / 大模型行业，负责 13 大平台全矩阵内容创作与重构、新品 12 周传播规划、品牌案例奖项申报与活动支持、百度 SEM 搜索调优及 AIGC 视觉规范沉淀。',
+  },
+  {
+    date: '2026.06',
+    title: '上海大学 · 人口学硕士毕业',
+    desc: '上海大学社会学院 · 系统接受定量研究、统计建模（R / GWR4）与社会调研训练，硕士论文聚焦流动人口家庭子女结构与随迁决策的实证机制。',
+  },
+  {
+    date: '2020.06',
+    title: '浙江工业大学 · 人力资源管理本科毕业',
+    desc: '管理学学士 · 建立组织管理与沟通协作基础，并持续积累写作与跨学科阅读。',
+  },
+];
+
+const toolSections = [
+  {
+    category: '内容与增长',
+    tools: [
+      { name: 'Obsidian', desc: '个人知识库与 Markdown 博客写作中枢' },
+      { name: '公众号 / 小红书 / 抖音', desc: '双视角痛点选题库、短视频活动与多平台一鱼多吃' },
+      { name: 'Google Search Console', desc: '个人站抓取、索引与自然搜索实验' },
+      { name: '百度推广 SEM', desc: '关键词结构诊断、预算降耗与调优复盘' },
+    ],
+  },
+  {
+    category: '数据研究与 AI 工作流',
+    tools: [
+      { name: 'R / GWR4', desc: '定量统计建模、空间分析与数据清洗' },
+      { name: 'Claude / Codex', desc: '辅助内容结构拆解、脚本化图卡与建站' },
+      { name: 'AIGC 视觉规范', desc: '浅蓝平面 UI 组件与可复用 Prompt 体系' },
+      { name: 'Astro + GitHub Pages', desc: '静态化极速建站与 SEO/GEO 技术实验' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="关于我"
+  description="关于 Ginger Yu：人口学与社会学背景，内容增长与品牌营销实践者，探索数据、内容、SEO/GEO 与 AI 工作流。"
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '关于我', url: withBase('/about') },
+  ]}
+>
+  <!-- Top Back Pill -->
+  <a href={withBase('/')} class="pure-btn">
+    <span aria-hidden="true">‹</span>
+    <span>返回</span>
+  </a>
+
+  <!-- Exact Astro Pure CommonPage Two-Column Layout -->
+  <main class="mt-6 items-start gap-x-10 md:flex">
+    <!-- Right Sticky TOC Sidebar -->
+    <aside
+      id="sidebar"
+      aria-label="页面目录"
+      class="hidden md:block md:order-2 sticky top-20 basis-60 shrink-0"
+    >
+      <h2 class="text-xs font-medium uppercase tracking-wider pure-muted-fg mb-3 px-2.5">
+        目录 · Contents
+      </h2>
+      <nav class="space-y-1 text-sm">
+        <a href="#intro" class="toc-link active">个人简介</a>
+        <a href="#timeline" class="toc-link">成长时间线</a>
+        <a href="#tools" class="toc-link">常用工具</a>
+        <a href="#recent-posts" class="toc-link">近期文章</a>
+        <a href="#socials" class="toc-link">联系方式</a>
+      </nav>
+    </aside>
+
+    <!-- Left Main Article -->
+    <article class="min-w-0 grow space-y-11">
+      <div id="content-header">
+        <h1 class="text-2xl font-medium sm:mb-2 sm:text-3xl tracking-tight pure-fg">关于我</h1>
+        <p class="text-sm italic pure-muted-fg">{SITE.role}</p>
+        <div class="mt-4 w-1/2 border-t pure-border sm:mt-5 sm:w-1/3"></div>
+      </div>
+
+      <!-- Intro -->
+      <section id="intro" class="scroll-mt-24 space-y-3 text-[15.5px] leading-relaxed pure-muted-fg">
+        <p class="pure-fg font-medium">{SITE.tagline}</p>
+        <p>
+          人口学与社会学背景出身，做内容和增长时总习惯先看人、再看数据——既喜欢琢磨一篇笔记为什么能让人停下来收藏转发，也在意每一轮投放和复盘背后到底跑通了什么。
+        </p>
+        <p>
+          建这个小站，一是想给平时的观察、复盘和随笔留个安静的地方；二是因为一直想把 SEO 和 GEO 真正练上手，干脆拿自己的网站当试验田，从建站、收录到页面优化，一步步边试边记。
+        </p>
+      </section>
+
+      <!-- Signature Astro Pure Vertical Dot-Line Timeline -->
+      <section id="timeline" class="scroll-mt-24">
+        <h2 class="text-xl font-medium pure-fg mb-5">成长时间线</h2>
+        <ul class="space-y-6">
+          {timeline.map((item, idx) => (
+            <li class="group relative flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5 pl-7 sm:pl-0">
+              <samp class="font-mono text-xs sm:text-sm pure-muted-fg sm:min-w-[82px] sm:text-right sm:pt-0.5 shrink-0">
+                {item.date}
+              </samp>
+
+              <div class="absolute left-0 top-1.5 sm:relative sm:top-0 sm:pt-1.5 flex flex-col items-center shrink-0">
+                <span class="h-3 w-3 rounded-full border-2 border-[hsl(var(--muted-foreground))] pure-bg group-hover:scale-125 group-hover:border-[hsl(var(--primary))] transition-all z-10"></span>
+                {idx < timeline.length - 1 && (
+                  <span class="w-0.5 flex-1 min-h-[4rem] bg-[hsl(var(--border))] mt-1.5"></span>
+                )}
+              </div>
+
+              <div class="flex-1 pb-1">
+                <h3 class="text-[15.5px] font-medium pure-fg">{item.title}</h3>
+                <p class="mt-1 text-sm pure-muted-fg leading-relaxed">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Signature Astro Pure Grouped Tools Cards -->
+      <section id="tools" class="scroll-mt-24">
+        <h2 class="text-xl font-medium pure-fg mb-5">常用工具</h2>
+        <div class="space-y-4">
+          {toolSections.map((sec) => (
+            <div class="flex flex-col rounded-xl border pure-border p-3.5 sm:p-4 gap-y-3">
+              <h3 class="text-base font-medium pure-fg px-1.5">{sec.category}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {sec.tools.map((tool) => (
+                  <div class="flex items-start gap-x-3 rounded-lg border border-transparent px-2.5 py-2 hover:border-[hsl(var(--border))] hover:bg-[hsl(var(--muted))] transition-colors">
+                    <span class="mt-1.5 h-2 w-2 rounded-full shrink-0" style="background-color: hsl(var(--primary));"></span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-medium pure-fg">{tool.name}</div>
+                      <div class="text-xs pure-muted-fg mt-0.5 leading-snug">{tool.desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Horizontally Scrollable Recent Articles Carousel -->
+      <section id="recent-posts" class="scroll-mt-24">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="text-xl font-medium pure-fg">近期文章</h2>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="recent-prev"
+              type="button"
+              aria-label="向左滑动文章"
+              class="w-8 h-8 rounded-lg border pure-border pure-muted pure-muted-fg hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--card))] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              ‹
+            </button>
+            <button
+              id="recent-next"
+              type="button"
+              aria-label="向右滑动文章"
+              class="w-8 h-8 rounded-lg border pure-border pure-muted pure-muted-fg hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--card))] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="recent-carousel"
+          class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 custom-scroll scroll-smooth"
+        >
+          {recentPosts.map((post) => {
+            const { minutes } = estimateReadingTime(post.body);
+            return (
+              <a
+                href={withBase(`/blog/${post.id}`)}
+                class="group snap-start shrink-0 w-[280px] sm:w-[320px] rounded-2xl border pure-border pure-bg p-5 flex flex-col justify-between gap-4 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.22)] transition-all"
+              >
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="pure-primary font-medium">{post.data.category}</span>
+                    <time class="font-mono pure-muted-fg" datetime={post.data.pubDate.toISOString()}>
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                  </div>
+                  <h3 class="text-[15px] font-medium pure-fg leading-snug line-clamp-2 group-hover:text-[hsl(var(--primary))] transition-colors">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-xs pure-muted-fg leading-relaxed line-clamp-2">
+                    {post.data.description}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t pure-border flex items-center justify-between text-xs pure-muted-fg">
+                  <span class="italic">{minutes} min read</span>
+                  <span class="pure-primary font-medium group-hover:translate-x-0.5 transition-transform">
+                    阅读全文 ›
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Minimalist Platform Logo Contacts with Hover Tooltip -->
+      <section id="socials" class="scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-3 mb-4">
+          <h2 class="text-xl font-medium pure-fg">联系方式</h2>
+          <span id="social-copy-toast" class="text-xs pure-primary opacity-0 transition-opacity">
+            已复制到剪贴板 ✓
+          </span>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center gap-2.5 rounded-2xl border pure-border pure-bg p-2.5">
+          {SITE.socials.map((s) => {
+            const isExternal = Boolean(s.href && s.href.startsWith('http'));
+            const isMail = Boolean(s.href && s.href.startsWith('mailto:'));
+            const Tag = s.href ? 'a' : 'button';
+            return (
+              <div class="relative group">
+                <Tag
+                  href={s.href}
+                  type={!s.href ? 'button' : undefined}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  data-copy-social={!isExternal && !isMail ? s.copyText : undefined}
+                  aria-label={`${s.label}：${s.handle}`}
+                  class="w-12 h-12 rounded-xl border pure-border pure-muted pure-fg hover:border-[hsl(var(--primary)/0.55)] hover:text-[hsl(var(--primary))] hover:bg-[hsl(var(--background))] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                >
+                  {s.id === 'email' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  )}
+                  {s.id === 'github' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                    </svg>
+                  )}
+                  {s.id === 'wechat' && (
+                    <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9.5 4C5.36 4 2 6.82 2 10.3c0 1.98 1.09 3.74 2.79 4.9l-.7 2.13 2.45-1.23c.91.28 1.9.44 2.96.44.33 0 .65-.02.97-.05a5.88 5.88 0 0 1-.27-1.74c0-3.22 3.05-5.82 6.8-5.82.34 0 .67.02 1 .06C17.34 6.13 13.79 4 9.5 4Zm-2.65 4.9a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Zm5.25 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9ZM17 10.2c-3.31 0-6 2.19-6 4.9s2.69 4.9 6 4.9c.79 0 1.54-.13 2.23-.36l1.97.99-.56-1.72c1.43-.9 2.36-2.27 2.36-3.81 0-2.71-2.69-4.9-6-4.9Zm-2.05 4.15a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm4.1 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z" />
+                    </svg>
+                  )}
+                  {s.id === 'xiaohongshu' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                      <rect x="2.5" y="3.5" width="19" height="17" rx="4.5" stroke="currentColor" stroke-width="1.75" />
+                      <text x="12" y="14.5" text-anchor="middle" fill="currentColor" font-size="8.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">红书</text>
+                    </svg>
+                  )}
+                  {s.id === 'douyin' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+                    </svg>
+                  )}
+                </Tag>
+
+                <!-- Hover Tooltip Bubble -->
+                <div
+                  role="tooltip"
+                  class="pointer-events-none absolute left-1/2 bottom-full mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-xl border pure-border pure-bg px-3 py-1.5 shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all z-20"
+                >
+                  <div class="text-[11px] font-medium pure-fg text-center">{s.label}</div>
+                  <div class="text-xs font-mono pure-primary mt-0.5">{s.handle}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  // Horizontal Carousel controls
+  const carousel = document.getElementById('recent-carousel');
+  const prevBtn = document.getElementById('recent-prev');
+  const nextBtn = document.getElementById('recent-next');
+  const step = 336;
+  prevBtn?.addEventListener('click', () => carousel?.scrollBy({ left: -step, behavior: 'smooth' }));
+  nextBtn?.addEventListener('click', () => carousel?.scrollBy({ left: step, behavior: 'smooth' }));
+
+  // Copy social ID on click for non-link platforms
+  const toast = document.getElementById('social-copy-toast');
+  document.querySelectorAll('[data-copy-social]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-social');
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (toast) {
+          toast.classList.remove('opacity-0');
+          setTimeout(() => toast.classList.add('opacity-0'), 1800);
+        }
+      } catch {
+        // ignore clipboard failure
+      }
+    });
+  });
+
+  // Scroll-spy for TOC
+  const tocLinks = Array.from(document.querySelectorAll('#sidebar .toc-link'));
+  const sections = tocLinks
+    .map((a) => document.querySelector(a.getAttribute('href') || ''))
+    .filter(Boolean) as Element[];
+
+  if (sections.length > 0) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -70% 0px' }
+    );
+    sections.forEach((sec) => obs.observe(sec));
+  }
+</script>

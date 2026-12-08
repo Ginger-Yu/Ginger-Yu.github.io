@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF3F8"/>
+      <stop offset="65%" stop-color="#F6F9FB"/>
+      <stop offset="100%" stop-color="#FBFDFE"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="30%" cy="28%" r="50%">
+      <stop offset="0%" stop-color="#517D94" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#517D94" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <rect width="800" height="500" fill="url(#glow2)"/>
+
+  <!-- Architectural 1-to-N Content Repurposing Flow (Upper Half) -->
+  <!-- Subtle horizontal grid lines -->
+  <path d="M80 80H720M80 140H720M80 200H720" stroke="#659EB9" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Smooth Bezier Connectors -->
+  <path d="M312 142 C 378 142, 386 78, 456 78" stroke="#659EB9" stroke-width="2.2" stroke-dasharray="5 5"/>
+  <path d="M312 142 L 456 142" stroke="#517D94" stroke-width="2.4"/>
+  <path d="M312 142 C 378 142, 386 206, 456 206" stroke="#659EB9" stroke-width="2.2" stroke-dasharray="5 5"/>
+
+  <!-- Center Hub Node -->
+  <circle cx="384" cy="142" r="14" fill="#FFFFFF" stroke="#517D94" stroke-width="2"/>
+  <circle cx="384" cy="142" r="5" fill="#517D94"/>
+
+  <!-- Left Master Long-Form Article Card -->
+  <g transform="translate(132 58)">
+    <rect width="180" height="172" rx="18" fill="#FFFFFF" stroke="#B7D0DE" stroke-width="1.8"/>
+    <rect x="20" y="22" width="54" height="16" rx="8" fill="#E3EFF6"/>
+    <rect x="20" y="52" width="132" height="11" rx="5.5" fill="#517D94" fill-opacity="0.78"/>
+    <rect x="20" y="73" width="140" height="7" rx="3.5" fill="#CBDCE6"/>
+    <rect x="20" y="88" width="124" height="7" rx="3.5" fill="#CBDCE6"/>
+    <rect x="20" y="103" width="136" height="7" rx="3.5" fill="#DCE8EF"/>
+    <rect x="20" y="126" width="140" height="26" rx="9" fill="#F1F7FA" stroke="#D2E3EC" stroke-width="1"/>
+    <rect x="32" y="136" width="84" height="6" rx="3" fill="#659EB9" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Right 3 Multi-Platform Distribution Cards -->
+  <!-- Card 1: Official Site / SEO -->
+  <g transform="translate(456 48)">
+    <rect width="212" height="54" rx="14" fill="#FFFFFF" stroke="#C5DCE8" stroke-width="1.5"/>
+    <rect x="16" y="15" width="24" height="24" rx="8" fill="#E3EFF6"/>
+    <circle cx="28" cy="27" r="5" fill="#517D94"/>
+    <rect x="52" y="18" width="106" height="8" rx="4" fill="#517D94" fill-opacity="0.65"/>
+    <rect x="52" y="32" width="136" height="6" rx="3" fill="#D2E2EC"/>
+  </g>
+
+  <!-- Card 2: Industry Media Matrix -->
+  <g transform="translate(456 115)">
+    <rect width="212" height="54" rx="14" fill="#FFFFFF" stroke="#9FC2D4" stroke-width="1.8"/>
+    <rect x="16" y="15" width="24" height="24" rx="8" fill="#517D94"/>
+    <path d="M23 27L26.5 30.5L33.5 23.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="18" width="122" height="8" rx="4" fill="#517D94" fill-opacity="0.8"/>
+    <rect x="52" y="32" width="92" height="6" rx="3" fill="#C5DCE8"/>
+  </g>
+
+  <!-- Card 3: Carousel Story Cards -->
+  <g transform="translate(456 182)">
+    <rect width="212" height="54" rx="14" fill="#FFFFFF" stroke="#C5DCE8" stroke-width="1.5"/>
+    <rect x="16" y="15" width="24" height="24" rx="8" fill="#EBF3F7"/>
+    <rect x="22" y="21" width="12" height="12" rx="3" stroke="#659EB9" stroke-width="1.8"/>
+    <rect x="52" y="18" width="96" height="8" rx="4" fill="#517D94" fill-opacity="0.65"/>
+    <rect x="52" y="32" width="124" height="6" rx="3" fill="#D2E2EC"/>
+  </g>
+</svg>

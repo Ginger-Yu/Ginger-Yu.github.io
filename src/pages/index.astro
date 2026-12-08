@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../site.config';
+import { PROJECTS } from '../data/projects';
+import { getPublishedPosts, formatDate } from '../utils/blog';
+
+const posts = await getPublishedPosts();
+const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 4);
+
+const milestones = [
+  {
+    title: '达观数据 · 市场内容运营',
+    desc: '企业级 AI / 大模型全矩阵内容创作、新品 12 周推广规划、品牌奖项与活动、百度 SEM 降耗调优与 AI 提效',
+    date: '2026.08 – 2026.11',
+  },
+  {
+    title: '上海大学 · 人口学硕士',
+    desc: '社会学院 · 定量研究与统计建模（R / GWR4），硕士论文聚焦流动人口家庭子女结构与随迁决策实证研究',
+    date: '2026.06 毕业',
+  },
+  {
+    title: '浙江工业大学 · 人力资源管理本科',
+    desc: '管理学学士 · 系统建立组织管理、用户沟通与商业分析基础',
+    date: '2020.06 毕业',
+  },
+];
+
+const skillRows = [
+  {
+    group: '内容与增长',
+    items: ['B/C 端全品类写作', '小红书痛点库与复盘', '一鱼多吃跨平台重构', '新品 GTM 规划', '品牌奖项与活动'],
+  },
+  {
+    group: '搜索实验',
+    items: ['Google 技术 SEO', '百度 SEM 调优', 'GEO / llms.txt', 'JSON-LD 结构化数据', '关键词意图分析'],
+  },
+  {
+    group: '数据与 AI',
+    items: ['R 语言', 'GWR4 空间分析', 'Excel 数据复盘', 'Obsidian Markdown', 'AIGC 视觉规范', 'Claude / Codex'],
+  },
+];
+---
+
+<BaseLayout title="" description={SITE.description}>
+  <main class="flex w-full flex-col items-center">
+    <!-- Signature Astro Theme Pure Centered Hero -->
+    <section id="content-header" class="mb-12 mt-2 flex flex-col items-center gap-y-6 text-center">
+      <div class="h-28 w-28 rounded-full border pure-border bg-[hsl(var(--background))]/80 p-1 shadow-xs">
+        <img
+          src={withBase('/images/avatar.jpg')}
+          alt={`${SITE.author} 个人照片`}
+          width="112"
+          height="112"
+          class="h-full w-full rounded-full object-cover"
+        />
+      </div>
+
+      <div class="flex flex-col items-center gap-y-3.5">
+        <h1 class="text-3xl font-medium tracking-tight pure-fg">
+          {SITE.author}
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-sm pure-muted-fg">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>上海</span>
+          </span>
+          <a
+            href={`mailto:${SITE.email}`}
+            class="inline-flex items-center gap-1.5 hover:text-[hsl(var(--primary))] transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>{SITE.email}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Signature Floating Status Pill with Pulsing Green Dot -->
+      <a
+        href={withBase('/blog/seo-to-geo-personal-site-lab')}
+        class="inline-flex items-center gap-x-2.5 rounded-full border pure-border pure-bg px-4 py-2 text-sm shadow-xs hover:shadow-md transition-all"
+      >
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span>
+        </span>
+        <span class="font-medium pure-muted-fg">SEO / GEO 个人实验站 · 进行中</span>
+      </a>
+    </section>
+
+    <!-- Signature Two-Column Section Rhythm (md:w-4/5 lg:w-5/6) -->
+    <div id="content" class="flex w-full flex-col gap-y-12 md:w-4/5 lg:w-5/6">
+      <!-- 1. About Section -->
+      <section class="flex flex-col gap-y-4 md:flex-row md:gap-y-0" aria-labelledby="home-about">
+        <div class="text-xl font-medium md:min-w-36 pure-fg">
+          <h2 id="home-about">关于我</h2>
+        </div>
+        <div class="flex flex-1 flex-col gap-y-3">
+          <p class="text-[15.5px] font-medium pure-fg leading-relaxed">
+            {SITE.tagline}
+          </p>
+          <p class="text-[15px] pure-muted-fg leading-relaxed">
+            人口学、社会学背景，对「人怎么想、数据怎么说」一直很感兴趣。做过 C 端社媒内容和投流复盘，也在 B 端企业级 AI 团队写过不少产品与行业故事。最近把这里当成自己的试验田，一边记点平时做内容和研究的思考，一边练手 SEO 和 GEO。
+          </p>
+          <a href={withBase('/about')} class="pure-btn w-fit self-end mt-1">
+            <span>更多关于我</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Posts Section (Exact Astro Pure compact 46px rounded-2xl rows) -->
+      <section class="flex flex-col gap-y-4 md:flex-row md:gap-y-0" aria-labelledby="home-posts">
+        <div class="text-xl font-medium md:min-w-36 pure-fg">
+          <h2 id="home-posts">博客</h2>
+        </div>
+        <div class="flex flex-1 min-w-0 flex-col gap-y-3">
+          <ul class="flex flex-col gap-y-2 min-w-0">
+            {posts.map((post) => (
+              <li class="min-w-0">
+                <a
+                  href={withBase(`/blog/${post.id}`)}
+                  class="group flex w-full min-w-0 items-center justify-between gap-3 rounded-2xl border pure-border pure-bg px-5 py-2.5 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.2)] transition-all"
+                >
+                  <div class="flex flex-1 flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0 overflow-hidden">
+                    <time
+                      datetime={post.data.pubDate.toISOString()}
+                      class="font-mono text-xs pure-muted-fg sm:min-w-[88px] shrink-0"
+                    >
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                    <span class="block flex-1 text-[15px] pure-fg group-hover:text-[hsl(var(--primary))] transition-colors truncate">
+                      {post.data.featured && (
+                        <span class="pure-primary font-medium mr-1.5">[置顶]</span>
+                      )}
+                      {post.data.title}
+                    </span>
+                  </div>
+                  <span class="pure-muted-fg group-hover:translate-x-0.5 group-hover:text-[hsl(var(--primary))] transition-all shrink-0">
+                    ›
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={withBase('/blog')} class="pure-btn w-fit self-end mt-1">
+            <span>更多文章</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Projects Section (Exact Astro Pure 2-col .project-card with click-to-open modal) -->
+      <section class="flex flex-col gap-y-4 md:flex-row md:gap-y-0" aria-labelledby="home-projects">
+        <div class="text-xl font-medium md:min-w-36 pure-fg">
+          <h2 id="home-projects">作品集</h2>
+        </div>
+        <div class="flex flex-1 flex-col gap-y-3">
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {featuredProjects.map((project) => (
+              <a
+                href={withBase(`/projects/${project.id}`)}
+                class="project-card group block text-left focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
+              >
+                <img
+                  src={withBase(project.cover)}
+                  alt={project.title}
+                  loading="lazy"
+                  class="absolute inset-0 h-full w-full object-cover object-top opacity-92 group-hover:opacity-100 group-hover:scale-[1.02] dark:opacity-75 dark:group-hover:opacity-90 transition-all duration-300"
+                />
+                <div class="project-card-fg flex h-full flex-col justify-end pt-36 px-5 pb-4">
+                  <h3 class="text-[15.5px] font-medium pure-fg leading-snug line-clamp-1 group-hover:text-[hsl(var(--primary))] transition-colors">
+                    {project.title}
+                  </h3>
+                  <p class="mt-1 text-xs pure-muted-fg line-clamp-1">
+                    {project.subtitle}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a href={withBase('/projects')} class="pure-btn w-fit self-end mt-1">
+            <span>全部 {PROJECTS.length} 项交互作品</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Education / Experience Cards (Exact Astro Pure full-width muted rounded-2xl cards) -->
+      <section class="flex flex-col gap-y-4 md:flex-row md:gap-y-0" aria-labelledby="home-timeline">
+        <div class="text-xl font-medium md:min-w-36 pure-fg">
+          <h2 id="home-timeline">经历</h2>
+        </div>
+        <div class="flex flex-1 flex-col gap-y-3">
+          {milestones.map((m) => (
+            <div class="rounded-2xl border pure-border pure-muted px-5 py-3.5 hover:border-[hsl(var(--foreground)/0.22)] hover:shadow-xs transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-[16px] font-medium pure-fg">{m.title}</h3>
+                <span class="font-mono text-xs pure-muted-fg shrink-0">{m.date}</span>
+              </div>
+              <p class="mt-1 text-sm pure-muted-fg leading-relaxed">{m.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. Skills Section (Exact Astro Pure category rows + rounded-xl chips) -->
+      <section class="flex flex-col gap-y-4 md:flex-row md:gap-y-0" aria-labelledby="home-skills">
+        <div class="text-xl font-medium md:min-w-36 pure-fg">
+          <h2 id="home-skills">技能</h2>
+        </div>
+        <div class="flex flex-1 flex-col gap-y-3.5">
+          {skillRows.map((row) => (
+            <div class="flex flex-col gap-y-2 md:flex-row md:items-baseline md:gap-x-5">
+              <h3 class="md:w-1/5 text-sm font-medium pure-fg shrink-0">{row.group}</h3>
+              <div class="flex flex-wrap gap-2 md:w-4/5">
+                {row.items.map((item) => (
+                  <span class="pure-chip">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Centered Quote / Lab Pill (Signature Astro Pure footer pill) -->
+    <div class="mt-14 inline-flex items-center gap-x-2.5 rounded-full border pure-border pure-bg px-4 py-2 text-xs sm:text-sm pure-muted-fg shadow-2xs">
+      <span class="h-2 w-2 rounded-full bg-green-400"></span>
+      <span>好内容不止带来流量，更帮品牌与个人沉淀长期复利。</span>
+    </div>
+  </main>
+</BaseLayout>

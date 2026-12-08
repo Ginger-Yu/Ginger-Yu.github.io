@@ -1,0 +1,254 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../site.config';
+import { getPublishedPosts, formatDate, estimateReadingTime } from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => {
+    // Recommend up to 3 other posts prioritized by shared tags, then recency
+    const relatedPosts = posts
+      .filter((p) => p.id !== post.id)
+      .map((p) => {
+        const sharedTags = p.data.tags.filter((t) => post.data.tags.includes(t)).length;
+        return { post: p, sharedTags };
+      })
+      .sort(
+        (a, b) =>
+          b.sharedTags - a.sharedTags ||
+          b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf()
+      )
+      .slice(0, 3)
+      .map((item) => item.post);
+
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        relatedPosts,
+      },
+    };
+  });
+}
+
+const { post, relatedPosts } = Astro.props;
+const { Content, headings } = await render(post);
+const { words, minutes } = estimateReadingTime(post.body);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const canonicalPath = withBase(`/blog/${post.id}`);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={canonicalPath}
+  type="article"
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  tags={post.data.tags}
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '博客', url: withBase('/blog') },
+    { name: post.data.title, url: canonicalPath },
+  ]}
+>
+  <!-- Top Back Pill -->
+  <a href={withBase('/blog')} class="pure-btn">
+    <span aria-hidden="true">‹</span>
+    <span>返回博客</span>
+  </a>
+
+  <!-- Exact Astro Pure CommonPage Two-Column Post Layout -->
+  <main class="mt-6 items-start gap-x-10 md:flex">
+    <!-- Right Sticky Nested TOC Sidebar -->
+    {tocHeadings.length > 0 && (
+      <aside
+        id="sidebar"
+        aria-label="文章目录"
+        class="hidden md:block md:order-2 sticky top-20 basis-60 shrink-0 max-h-[calc(100vh-7rem)] overflow-y-auto custom-scroll"
+      >
+        <h2 class="text-xs font-medium uppercase tracking-wider pure-muted-fg mb-3 px-2.5">
+          目录 · Contents
+        </h2>
+        <ul class="space-y-1 text-[13px]">
+          {tocHeadings.map((h, idx) => (
+            <li class={h.depth === 3 ? 'pl-3' : ''}>
+              <a
+                href={`#${h.slug}`}
+                class:list={['toc-link leading-snug line-clamp-2', idx === 0 && 'active']}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    <!-- Left Main Article -->
+    <article class="min-w-0 grow">
+      <!-- Signature Astro Pure Article Header -->
+      <header id="content-header">
+        <!-- Metadata Row -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs leading-6 pure-muted-fg">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+              <line x1="16" x2="16" y1="2" y2="6"></line>
+              <line x1="8" x2="8" y1="2" y2="6"></line>
+              <line x1="3" x2="21" y1="10" y2="10"></line>
+            </svg>
+            <time class="font-mono" datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+          </span>
+
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>{minutes} min · 约 {words.toLocaleString()} 字</span>
+          </span>
+
+          <span class="inline-flex items-center gap-1.5 flex-wrap">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+              <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            </svg>
+            {post.data.tags.map((tag, i) => (
+              <>
+                {i > 0 && <span>·</span>}
+                <a
+                  href={`${withBase('/blog')}?tag=${encodeURIComponent(tag)}`}
+                  class="hover:underline underline-offset-4 hover:text-[hsl(var(--primary))]"
+                >
+                  {tag}
+                </a>
+              </>
+            ))}
+          </span>
+        </div>
+
+        <h1 class="mt-4 text-2xl font-medium sm:mb-2 sm:mt-5 sm:text-3xl tracking-tight pure-fg leading-snug">
+          {post.data.title}
+        </h1>
+
+        <blockquote class="mt-3 text-sm italic pure-muted-fg leading-relaxed">
+          <q>{post.data.description}</q>
+        </blockquote>
+
+        <!-- Signature short partial divider -->
+        <div class="mt-5 w-1/2 border-t pure-border sm:mt-6 sm:w-1/3"></div>
+      </header>
+
+      <!-- Core Takeaways Callout -->
+      {post.data.takeaways.length > 0 && (
+        <aside
+          aria-label="核心速览"
+          class="mt-6 max-w-[65ch] rounded-xl border pure-border pure-muted p-4 sm:p-5"
+        >
+          <div class="mb-2">
+            <span class="text-xs font-medium pure-primary tracking-wide">核心速览</span>
+          </div>
+          <ul class="space-y-1.5 text-sm pure-fg leading-relaxed">
+            {post.data.takeaways.map((point) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-2 h-1.5 w-1.5 rounded-full shrink-0" style="background-color: hsl(var(--primary));"></span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      <!-- Rendered Prose Content (max-w-[65ch]) -->
+      <div id="content" class="prose prose-pure dark:prose-invert max-w-[65ch] mt-8">
+        <Content />
+      </div>
+
+      <!-- Post Bottom: Clean "更多文章 / 继续阅读" Related Articles Stack -->
+      {relatedPosts.length > 0 && (
+        <section
+          aria-labelledby="more-posts-heading"
+          class="mt-14 pt-8 border-t pure-border max-w-[65ch]"
+        >
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h2 id="more-posts-heading" class="text-base font-medium pure-fg">
+              继续阅读
+            </h2>
+            <a
+              href={withBase('/blog')}
+              class="text-xs pure-muted-fg hover:text-[hsl(var(--primary))] transition-colors"
+            >
+              全部文章 ›
+            </a>
+          </div>
+
+          <ul class="flex flex-col gap-y-2.5">
+            {relatedPosts.map((rel) => {
+              const relTime = estimateReadingTime(rel.body);
+              return (
+                <li>
+                  <a
+                    href={withBase(`/blog/${rel.id}`)}
+                    class="group flex items-start justify-between gap-4 rounded-2xl border pure-border pure-bg px-5 py-3.5 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.2)] transition-all"
+                  >
+                    <div class="min-w-0 space-y-1">
+                      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs">
+                        <span class="pure-primary font-medium">{rel.data.category}</span>
+                        <span class="pure-muted-fg">·</span>
+                        <time
+                          datetime={rel.data.pubDate.toISOString()}
+                          class="font-mono pure-muted-fg"
+                        >
+                          {formatDate(rel.data.pubDate)}
+                        </time>
+                        <span class="pure-muted-fg">·</span>
+                        <span class="italic pure-muted-fg">{relTime.minutes} min</span>
+                      </div>
+                      <h3 class="text-[15px] font-medium pure-fg group-hover:text-[hsl(var(--primary))] transition-colors leading-snug line-clamp-1">
+                        {rel.data.title}
+                      </h3>
+                      <p class="text-xs pure-muted-fg line-clamp-1">
+                        {rel.data.description}
+                      </p>
+                    </div>
+                    <span class="mt-2 pure-muted-fg group-hover:translate-x-0.5 group-hover:text-[hsl(var(--primary))] transition-all shrink-0">
+                      ›
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  // Scroll-spy for TOC active highlight
+  const tocLinks = Array.from(document.querySelectorAll('#sidebar .toc-link'));
+  const headings = tocLinks
+    .map((a) => document.querySelector(a.getAttribute('href') || ''))
+    .filter(Boolean);
+
+  if (headings.length > 0) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-12% 0px -75% 0px' }
+    );
+    headings.forEach((h) => obs.observe(h));
+  }
+</script>

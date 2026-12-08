@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS, type ProjectItem } from '../../data/projects';
+import { withBase } from '../../site.config';
+
+export async function getStaticPaths() {
+  return PROJECTS.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prevProject: PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length],
+      nextProject: PROJECTS[(index + 1) % PROJECTS.length],
+      otherProjects: PROJECTS.filter((p) => p.id !== project.id),
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  prevProject: ProjectItem;
+  nextProject: ProjectItem;
+  otherProjects: ProjectItem[];
+}
+
+const { project, prevProject, nextProject, otherProjects } = Astro.props;
+const canonicalPath = withBase(`/projects/${project.id}`);
+---
+
+<BaseLayout
+  title={project.title}
+  description={project.summary}
+  canonicalPath={canonicalPath}
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '作品集', url: withBase('/projects') },
+    { name: project.title, url: canonicalPath },
+  ]}
+>
+  <!-- Top Back Pill (Identical to Blog & About pages) -->
+  <a href={withBase('/projects')} class="pure-btn">
+    <span aria-hidden="true">‹</span>
+    <span>返回作品集</span>
+  </a>
+
+  <!-- Exact Astro Pure CommonPage Two-Column Layout -->
+  <main class="mt-6 items-start gap-x-10 md:flex">
+    <!-- Right Sticky TOC + Quick Case Switcher -->
+    <aside
+      id="sidebar"
+      aria-label="页面目录"
+      class="hidden md:block md:order-2 sticky top-20 basis-60 shrink-0 space-y-8"
+    >
+      <div>
+        <h2 class="text-xs font-medium uppercase tracking-wider pure-muted-fg mb-3 px-2.5">
+          目录 · Contents
+        </h2>
+        <nav class="space-y-1 text-[13px]">
+          <a href="#overview" class="toc-link active">核心成果</a>
+          <a href="#approach" class="toc-link">背景与解法</a>
+          <a href="#actions" class="toc-link">关键执行动作</a>
+          <a href="#gallery" class="toc-link">脱敏实证画廊 ({project.images.length})</a>
+          <a href="#deliverables" class="toc-link">沉淀交付</a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t pure-border">
+        <h2 class="text-xs font-medium uppercase tracking-wider pure-muted-fg mb-2.5 px-2.5">
+          其他案例
+        </h2>
+        <ul class="space-y-1 text-xs">
+          {otherProjects.map((item) => (
+            <li>
+              <a
+                href={withBase(`/projects/${item.id}`)}
+                class="block px-2.5 py-1.5 rounded-lg pure-muted-fg hover:text-[hsl(var(--primary))] hover:bg-[hsl(var(--muted))] transition-colors line-clamp-1"
+              >
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Left Main Editorial Column -->
+    <article class="min-w-0 grow">
+      <!-- Clean Minimal Header (Zero duplicate badges or subtitle stacking) -->
+      <header id="content-header" class="max-w-[65ch]">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs pure-muted-fg">
+          <span class="pure-primary font-medium">{project.category}</span>
+          <span>·</span>
+          <span>{project.period}</span>
+        </div>
+
+        <h1 class="mt-3 text-2xl font-medium sm:text-3xl tracking-tight pure-fg leading-snug">
+          {project.title}
+        </h1>
+
+        <p class="mt-3 text-[15px] leading-relaxed pure-muted-fg">
+          {project.summary}
+        </p>
+      </header>
+
+      <!-- Main Body constrained to comfortable reading width -->
+      <div class="max-w-[65ch] mt-7 space-y-11">
+        <!-- Minimalist Editorial Metrics Strip -->
+        <section id="overview" class="scroll-mt-24">
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-5 py-5 border-y pure-border">
+            {project.metrics.map((m) => (
+              <div class="space-y-1">
+                <dt class="text-xs pure-muted-fg leading-snug">{m.label}</dt>
+                <dd class="text-2xl font-medium font-mono tracking-tight pure-primary">
+                  {m.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Background & Approach (Editorial prose rhythm, matching Homepage left-accent feel) -->
+        <section id="approach" class="scroll-mt-24 space-y-5">
+          <h2 class="text-xl font-medium pure-fg">背景与解法</h2>
+
+          <div class="space-y-4">
+            <div class="rounded-2xl border pure-border pure-muted px-5 py-4">
+              <div class="text-xs font-mono pure-muted-fg mb-1.5">Before · 原有痛点</div>
+              <p class="text-[15px] pure-muted-fg leading-relaxed">{project.before}</p>
+            </div>
+
+            <div class="rounded-2xl border pure-border pure-bg px-5 py-4 border-l-[3px]" style="border-left-color: hsl(var(--primary));">
+              <div class="text-xs font-mono pure-primary mb-1.5">After · 解法思路</div>
+              <p class="text-[15px] pure-fg leading-relaxed">{project.after}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Actions -->
+        <section id="actions" class="scroll-mt-24 space-y-4">
+          <h2 class="text-xl font-medium pure-fg">关键执行动作</h2>
+          <ul class="space-y-3 text-[15px] pure-muted-fg leading-relaxed">
+            {project.actions.map((act, idx) => (
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs pure-primary pt-1 shrink-0">
+                  0{idx + 1}
+                </span>
+                <span>{act}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Interactive Desensitized Gallery with Lightbox -->
+        <section id="gallery" class="scroll-mt-24 space-y-4">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 class="text-xl font-medium pure-fg">脱敏实证画廊</h2>
+            <span class="text-xs pure-muted-fg">点击图片可放大查看</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {project.images.map((img) => (
+              <button
+                type="button"
+                data-lightbox-src={withBase(img.src)}
+                data-lightbox-alt={img.alt}
+                data-lightbox-caption={img.caption}
+                class="group text-left rounded-2xl overflow-hidden border pure-border pure-bg hover:border-[hsl(var(--foreground)/0.22)] hover:shadow-xs transition-all cursor-zoom-in flex flex-col"
+              >
+                <div class="aspect-[16/10] w-full bg-white dark:bg-zinc-900 overflow-hidden flex items-center justify-center p-2.5">
+                  <img
+                    src={withBase(img.src)}
+                    alt={img.alt}
+                    loading="lazy"
+                    class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </div>
+                <div class="px-4 py-3 text-xs pure-muted-fg leading-relaxed border-t pure-border">
+                  {img.caption}
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <!-- Deliverables -->
+        <section id="deliverables" class="scroll-mt-24 space-y-3.5">
+          <h2 class="text-xl font-medium pure-fg">沉淀交付</h2>
+          <div class="flex flex-wrap gap-2">
+            {project.deliverables.map((item) => (
+              <span class="pure-chip">{item}</span>
+            ))}
+          </div>
+        </section>
+
+        <!-- Bottom Prev / Next Case Navigation (Matches Astro Pure Post Footer) -->
+        <nav
+          aria-label="案例翻页"
+          class="pt-8 border-t pure-border flex flex-col sm:flex-row sm:justify-between gap-2.5"
+        >
+          <a
+            href={withBase(`/projects/${prevProject.id}`)}
+            class="group flex items-center gap-2 rounded-xl px-4 py-2.5 hover:bg-[hsl(var(--muted))] transition-colors max-w-full sm:max-w-[48%]"
+          >
+            <span class="pure-muted-fg group-hover:-translate-x-0.5 transition-transform">←</span>
+            <span class="text-sm font-medium pure-fg truncate">{prevProject.title}</span>
+          </a>
+
+          <a
+            href={withBase(`/projects/${nextProject.id}`)}
+            class="group flex items-center justify-end gap-2 rounded-xl px-4 py-2.5 hover:bg-[hsl(var(--muted))] transition-colors max-w-full sm:max-w-[48%]"
+          >
+            <span class="text-sm font-medium pure-fg truncate">{nextProject.title}</span>
+            <span class="pure-muted-fg group-hover:translate-x-0.5 transition-transform">→</span>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <!-- Image Zoom Lightbox -->
+  <div
+    id="case-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-zinc-950/88 backdrop-blur-md cursor-zoom-out"
+  >
+    <button
+      id="clb-close"
+      type="button"
+      aria-label="关闭图片预览"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <figure class="max-w-5xl max-h-[88vh] flex flex-col items-center gap-3 cursor-default" onclick="event.stopPropagation()">
+      <img id="clb-img" src="" alt="" class="max-w-full max-h-[78vh] object-contain rounded-xl shadow-2xl bg-white" />
+      <figcaption id="clb-caption" class="text-xs sm:text-sm text-zinc-200 text-center max-w-2xl"></figcaption>
+    </figure>
+  </div>
+</BaseLayout>
+
+<script>
+  // Lightbox
+  const lb = document.getElementById('case-lightbox');
+  const lbImg = document.getElementById('clb-img') as HTMLImageElement | null;
+  const lbCaption = document.getElementById('clb-caption');
+  const lbClose = document.getElementById('clb-close');
+
+  function closeLb() {
+    lb?.classList.add('hidden');
+    lb?.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lb || !lbImg || !lbCaption) return;
+      lbImg.src = btn.getAttribute('data-lightbox-src') || '';
+      lbImg.alt = btn.getAttribute('data-lightbox-alt') || '';
+      lbCaption.textContent = btn.getAttribute('data-lightbox-caption') || '';
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  lb?.addEventListener('click', closeLb);
+  lbClose?.addEventListener('click', closeLb);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb && !lb.classList.contains('hidden')) closeLb();
+  });
+
+  // Scroll-spy for TOC
+  const tocLinks = Array.from(document.querySelectorAll('#sidebar .toc-link'));
+  const sections = tocLinks
+    .map((a) => document.querySelector(a.getAttribute('href') || ''))
+    .filter(Boolean) as Element[];
+
+  if (sections.length > 0) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-12% 0px -72% 0px' }
+    );
+    sections.forEach((sec) => obs.observe(sec));
+  }
+</script>

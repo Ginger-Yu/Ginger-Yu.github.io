@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS, PROJECT_CATEGORIES } from '../../data/projects';
+import { withBase } from '../../site.config';
+---
+
+<BaseLayout
+  title="作品集"
+  description="Ginger Yu 的交互式内容增长与品牌营销作品集：覆盖小红书原生爆文、信息流与百度 SEM 双投放、ToB 企业级 AI 全矩阵内容重构、新品 GTM 与 AIGC 视觉规范。"
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '作品集', url: withBase('/projects') },
+  ]}
+>
+  <!-- Top Back Pill -->
+  <a href={withBase('/')} class="pure-btn">
+    <span aria-hidden="true">‹</span>
+    <span>返回</span>
+  </a>
+
+  <!-- Exact Astro Pure CommonPage Two-Column Layout -->
+  <main class="mt-6 items-start gap-x-10 md:flex">
+    <!-- Right Sticky TOC Sidebar (md:order-2) -->
+    <aside
+      id="sidebar"
+      aria-label="页面目录"
+      class="hidden md:block md:order-2 sticky top-20 basis-60 shrink-0"
+    >
+      <h2 class="text-xs font-medium uppercase tracking-wider pure-muted-fg mb-3 px-2.5">
+        目录 · Contents
+      </h2>
+      <nav class="space-y-1 text-sm">
+        <a href="#interactive-cases" class="toc-link active">精选案例</a>
+        <a href="#methodology-note" class="toc-link">阅读与脱敏说明</a>
+      </nav>
+    </aside>
+
+    <!-- Left Main Article Column -->
+    <article class="min-w-0 grow">
+      <div id="content-header">
+        <h1 class="text-2xl font-medium sm:text-3xl tracking-tight pure-fg">
+          作品集
+        </h1>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <section id="interactive-cases" class="mt-7 scroll-mt-24">
+        <div class="flex flex-wrap items-center gap-2 mb-5" role="tablist" aria-label="按类别筛选作品">
+          {PROJECT_CATEGORIES.map((cat, idx) => {
+            const count = cat === '全部' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-filter-cat={cat}
+                class:list={['cat-filter-btn pure-chip cursor-pointer', idx === 0 && 'active']}
+              >
+                <span>{cat}</span>
+                <span class="font-mono text-[11px] opacity-75">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <!-- Exact Astro Pure 2-col .project-card Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {PROJECTS.map((project) => (
+            <div data-project-card data-category={project.category}>
+              <a
+                href={withBase(`/projects/${project.id}`)}
+                class="project-card group block w-full h-full text-left focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
+              >
+                <img
+                  src={withBase(project.cover)}
+                  alt={project.title}
+                  loading="lazy"
+                  class="absolute inset-0 h-full w-full object-cover object-top opacity-92 group-hover:opacity-100 group-hover:scale-[1.02] dark:opacity-75 dark:group-hover:opacity-90 transition-all duration-300"
+                />
+                <div class="project-card-fg flex h-full flex-col justify-end pt-42 px-5 pb-4">
+                  <h2 class="text-base font-medium pure-fg leading-snug group-hover:text-[hsl(var(--primary))] transition-colors">
+                    {project.title}
+                  </h2>
+                  <p class="mt-1.5 text-xs pure-muted-fg line-clamp-2 leading-relaxed">
+                    {project.summary}
+                  </p>
+                  <div class="mt-3 pt-2.5 border-t pure-border/70 flex items-center justify-between text-xs">
+                    <span class="pure-muted-fg truncate">{project.period}</span>
+                    <span class="pure-primary font-medium shrink-0">查看详情 ›</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Desensitization Note -->
+      <section id="methodology-note" class="mt-12 scroll-mt-24">
+        <h2 class="text-xl font-medium pure-fg mb-3">阅读与脱敏说明</h2>
+        <div class="rounded-2xl border pure-border pure-muted p-5 text-sm pure-muted-fg leading-relaxed space-y-2">
+          <p>
+            本页所有案例数据均沿用商业脱敏口径，聚焦展示我的<strong class="pure-fg font-medium">问题拆解逻辑、内容策略方法、执行沉淀物与可验证结果</strong>。
+          </p>
+          <p>
+            如需交流完整复盘报告、原始方案框架或合作机会，欢迎直接通过 <a href={withBase('/about')} class="pure-primary underline underline-offset-4">关于我</a> 页面中的方式联系。
+          </p>
+        </div>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll('.cat-filter-btn'));
+  const cards = Array.from(document.querySelectorAll('[data-project-card]'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetCat = btn.getAttribute('data-filter-cat');
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const show = targetCat === '全部' || cat === targetCat;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

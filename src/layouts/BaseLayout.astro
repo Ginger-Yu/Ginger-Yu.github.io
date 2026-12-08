@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import SEOHead, { type Props as SEOProps } from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props extends SEOProps {
+  highlight?: boolean;
+}
+
+const { highlight = true, ...seoProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SEOHead {...seoProps} />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="relative flex justify-center pure-bg pure-fg">
+    <!-- Signature Astro Theme Pure Top Ambient Gradient -->
+    {highlight && (
+      <div
+        id="highlight-gradient"
+        aria-hidden="true"
+        class="pointer-events-none absolute start-0 top-0 z-0 h-[78vh] w-full opacity-25 dark:opacity-20"
+      ></div>
+    )}
+
+    <!-- Signature #main-container (max-w-[70rem], 1120px) -->
+    <div
+      id="main-container"
+      class="relative z-10 w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between px-4 sm:px-7 lg:px-10 pt-4"
+    >
+      <div>
+        <Header />
+        <slot />
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>

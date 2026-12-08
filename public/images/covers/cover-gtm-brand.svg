@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F4EE"/>
+      <stop offset="55%" stop-color="#F4F7FA"/>
+      <stop offset="100%" stop-color="#FBFDFE"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="72%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#D4A359" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D4A359" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg5)"/>
+  <rect width="800" height="500" fill="url(#glow5)"/>
+
+  <!-- Upper-half 4-Wave GTM Launch Arc + Subtle Award Emblem -->
+  <g transform="translate(120 44)">
+    <rect width="560" height="206" rx="22" fill="#FFFFFF" fill-opacity="0.92" stroke="#D4E0E7" stroke-width="1.5"/>
+
+    <!-- Subtle vertical wave columns -->
+    <rect x="34" y="34" width="108" height="138" rx="14" fill="#F4F8FA"/>
+    <rect x="162" y="34" width="108" height="138" rx="14" fill="#EEF5F9"/>
+    <rect x="290" y="34" width="108" height="138" rx="14" fill="#E8F1F7"/>
+    <rect x="418" y="34" width="108" height="138" rx="14" fill="#FBF6EC" stroke="#EBD8B5" stroke-width="1"/>
+
+    <!-- Rising 4-Wave Launch Trajectory -->
+    <path d="M88 136 C 145 136, 165 112, 216 108 C 266 104, 294 84, 344 80 C 394 76, 428 62, 472 58" stroke="#517D94" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- 4 Milestone Nodes -->
+    <circle cx="88" cy="136" r="7" fill="#FFFFFF" stroke="#659EB9" stroke-width="2.5"/>
+    <circle cx="216" cy="108" r="7" fill="#FFFFFF" stroke="#517D94" stroke-width="2.5"/>
+    <circle cx="344" cy="80" r="8" fill="#517D94" stroke="#FFFFFF" stroke-width="2.5"/>
+
+    <!-- Award Star / Crest on Wave 4 -->
+    <g transform="translate(472 62)">
+      <circle r="19" fill="#F7E8CC" stroke="#D4A359" stroke-width="1.6"/>
+      <path d="M0 -9 L2.6 -3.2 L9 -2.5 L4.2 1.8 L5.6 8 L0 4.8 L-5.6 8 L-4.2 1.8 L-9 -2.5 L-2.6 -3.2 Z" fill="#C48F3E"/>
+    </g>
+
+    <!-- Minimalist wave bars at bottom of columns -->
+    <rect x="54" y="152" width="68" height="6" rx="3" fill="#CBDCE6"/>
+    <rect x="182" y="152" width="68" height="6" rx="3" fill="#B6D1DF"/>
+    <rect x="310" y="152" width="68" height="6" rx="3" fill="#8FB7CC"/>
+    <rect x="438" y="152" width="68" height="6" rx="3" fill="#D4A359" fill-opacity="0.7"/>
+  </g>
+</svg>

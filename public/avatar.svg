@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="pureBg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCECF4"/>
+      <stop offset="55%" stop-color="#A6CBD9"/>
+      <stop offset="100%" stop-color="#659EB9"/>
+    </linearGradient>
+    <pattern id="subtleGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#pureBg)"/>
+  <rect width="160" height="160" rx="80" fill="url(#subtleGrid)"/>
+  <!-- Serene minimalist water-drop / pure emblem echo with crisp JJ initials -->
+  <path
+    d="M80 34C80 34 46 72 46 98C46 116.778 61.222 132 80 132C98.778 132 114 116.778 114 98C114 72 80 34 80 34Z"
+    fill="#1E3A4C"
+    fill-opacity="0.14"
+    stroke="#1E3A4C"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M65 102C65 110 71.5 116 80 116"
+    stroke="#1E3A4C"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-opacity="0.72"
+  />
+</svg>

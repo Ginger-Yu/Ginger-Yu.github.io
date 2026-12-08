@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../site.config';
+import { getPublishedPosts, getAllTagsWithCount, formatDate, estimateReadingTime } from '../../utils/blog';
+
+const posts = await getPublishedPosts();
+const tags = getAllTagsWithCount(posts);
+---
+
+<BaseLayout
+  title="博客"
+  description="Ginger Yu 的博客与数字花园：记录 SEO/GEO 搜索增长实验、ToB/ToC 内容运营方法论、AI 视觉与提效工作流，以及人口学与社会科学数据观察。"
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '博客', url: withBase('/blog') },
+  ]}
+>
+  <!-- Top Back Pill (Signature Astro Pure CommonPage style) -->
+  <a href={withBase('/')} class="pure-btn">
+    <span aria-hidden="true">‹</span>
+    <span>返回</span>
+  </a>
+
+  <main class="mt-6 lg:mt-10">
+    <div id="content-header">
+      <h1 class="mb-6 text-3xl font-medium tracking-tight pure-fg">博客</h1>
+    </div>
+
+    <!-- Exact Astro Pure 3fr / 1fr Two-Column Blog Layout -->
+    <div class="grid gap-y-12 sm:grid-cols-[3fr_1fr] sm:gap-x-8 items-start">
+      <!-- Left 3fr: Posts List -->
+      <section id="content" aria-label="文章列表">
+        <!-- Sub-header bar + search -->
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+          <span id="post-count-label" class="pure-muted-fg">
+            共 {posts.length} 篇文章 · 支持按右侧标签筛选
+          </span>
+
+          <div class="relative w-full sm:w-56" id="search">
+            <svg
+              class="w-3.5 h-3.5 pure-muted-fg absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="blog-search"
+              type="search"
+              placeholder="搜索标题或关键词..."
+              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg pure-bg border pure-border pure-fg placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none focus:border-[hsl(var(--primary))] transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Post Preview Cards -->
+        <ul id="posts-list" class="flex flex-col gap-y-4">
+          {posts.map((post) => {
+            const { words, minutes } = estimateReadingTime(post.body);
+            return (
+              <li
+                data-post-item
+                data-tags={post.data.tags.join('|')}
+                data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')} ${post.data.category}`.toLowerCase()}
+              >
+                <article class="group relative rounded-2xl border pure-border pure-bg px-5 py-4 sm:py-5 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.2)] transition-all">
+                  <a
+                    href={withBase(`/blog/${post.id}`)}
+                    class="flex flex-col gap-1.5 focus:outline-none"
+                  >
+                    <time
+                      datetime={post.data.pubDate.toISOString()}
+                      class="font-mono text-xs pure-muted-fg"
+                    >
+                      {formatDate(post.data.pubDate)}
+                    </time>
+
+                    <div class="flex items-start justify-between gap-3">
+                      <h2 class="text-base sm:text-[17px] font-medium pure-fg group-hover:text-[hsl(var(--primary))] transition-colors leading-snug">
+                        {post.data.featured && (
+                          <span class="pure-primary mr-1.5">[置顶]</span>
+                        )}
+                        {post.data.title}
+                      </h2>
+                      <span class="pure-muted-fg group-hover:translate-x-0.5 group-hover:text-[hsl(var(--primary))] transition-all shrink-0">
+                        ›
+                      </span>
+                    </div>
+
+                    <p class="text-sm pure-muted-fg line-clamp-2 sm:line-clamp-3 leading-relaxed mt-0.5">
+                      {post.data.description}
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs italic pure-muted-fg mt-1">
+                      <span>{minutes} min read</span>
+                      <span>·</span>
+                      <span>约 {words.toLocaleString()} 字</span>
+                      <span>·</span>
+                      <span>{post.data.category}</span>
+                    </div>
+                  </a>
+
+                  <div class="mt-3 flex flex-wrap items-center gap-1.5 relative z-10">
+                    {post.data.tags.map((tag) => (
+                      <button
+                        type="button"
+                        data-quick-tag={tag}
+                        class="pure-chip !text-xs !py-0.5 !px-2.5 cursor-pointer"
+                      >
+                        # {tag}
+                      </button>
+                    ))}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div id="empty-state" class="hidden rounded-2xl border pure-border pure-muted p-10 text-center space-y-2">
+          <p class="text-sm font-medium pure-fg">没有找到匹配的文章</p>
+          <p class="text-xs pure-muted-fg">试试切换右侧标签或清空搜索词</p>
+          <button id="reset-filters" type="button" class="pure-btn active mt-2 cursor-pointer">
+            重置筛选
+          </button>
+        </div>
+      </section>
+
+      <!-- Right 1fr: Signature Astro Pure Tags Sidebar -->
+      <aside class="sm:sticky sm:top-20" aria-label="文章标签筛选">
+        <h2 class="mb-4 flex items-center gap-2 text-lg font-medium pure-fg">
+          <svg class="w-4 h-4 pure-muted-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+            <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+          </svg>
+          <span>标签</span>
+        </h2>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="按标签筛选文章">
+          <button
+            type="button"
+            data-tag-filter="ALL"
+            class="tag-filter-btn pure-chip active cursor-pointer"
+          >
+            <span>全部</span>
+            <span class="font-mono text-[11px] opacity-75">{posts.length}</span>
+          </button>
+          {tags.map(({ tag, count }) => (
+            <button
+              type="button"
+              data-tag-filter={tag}
+              class="tag-filter-btn pure-chip cursor-pointer"
+            >
+              <span>{tag}</span>
+              <span class="font-mono text-[11px] opacity-75">{count}</span>
+            </button>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll('.tag-filter-btn'));
+  const quickTagBtns = Array.from(document.querySelectorAll('[data-quick-tag]'));
+  const postItems = Array.from(document.querySelectorAll('[data-post-item]'));
+  const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
+  const countLabel = document.getElementById('post-count-label');
+  const emptyState = document.getElementById('empty-state');
+  const resetBtn = document.getElementById('reset-filters');
+
+  let activeTag = 'ALL';
+  let searchQuery = '';
+
+  function applyFilters(updateUrl = true) {
+    let visibleCount = 0;
+    const q = searchQuery.trim().toLowerCase();
+
+    postItems.forEach((el) => {
+      const tags = (el.getAttribute('data-tags') || '').split('|').filter(Boolean);
+      const text = el.getAttribute('data-search') || '';
+      const matchTag = activeTag === 'ALL' || tags.includes(activeTag);
+      const matchQuery = !q || text.includes(q);
+      const show = matchTag && matchQuery;
+      el.classList.toggle('hidden', !show);
+      if (show) visibleCount += 1;
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tag-filter') === activeTag);
+    });
+
+    if (countLabel) {
+      countLabel.textContent =
+        activeTag === 'ALL'
+          ? `共显示 ${visibleCount} / ${postItems.length} 篇文章`
+          : `标签「${activeTag}」· 共 ${visibleCount} 篇文章`;
+    }
+
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (activeTag === 'ALL') url.searchParams.delete('tag');
+      else url.searchParams.set('tag', activeTag);
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTag = btn.getAttribute('data-tag-filter') || 'ALL';
+      applyFilters(true);
+    });
+  });
+
+  quickTagBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTag = btn.getAttribute('data-quick-tag') || 'ALL';
+      applyFilters(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  searchInput?.addEventListener('input', (e) => {
+    searchQuery = (e.target as HTMLInputElement).value;
+    applyFilters(false);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeTag = 'ALL';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    applyFilters(true);
+  });
+
+  const initialTag = new URLSearchParams(window.location.search).get('tag');
+  if (initialTag) {
+    const exists = filterBtns.some((b) => b.getAttribute('data-tag-filter') === initialTag);
+    if (exists) {
+      activeTag = initialTag;
+      applyFilters(false);
+    }
+  }
+
+  if (window.location.hash === '#search') {
+    searchInput?.focus();
+  }
+</script>

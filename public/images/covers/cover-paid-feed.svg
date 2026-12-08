@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2F9"/>
+      <stop offset="60%" stop-color="#F5F8FB"/>
+      <stop offset="100%" stop-color="#FBFDFE"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#659EB9" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#659EB9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg4)"/>
+  <rect width="800" height="500" fill="url(#glow4)"/>
+
+  <!-- Upper-half 4-Step Funnel & Creator Brief Matrix -->
+  <!-- Left: 4-step Variable Funnel Card -->
+  <g transform="translate(136 46)">
+    <rect width="268" height="202" rx="20" fill="#FFFFFF" fill-opacity="0.95" stroke="#C4D7E5" stroke-width="1.6"/>
+    <rect x="22" y="22" width="96" height="8" rx="4" fill="#517D94" fill-opacity="0.72"/>
+
+    <!-- 4 Step Progressive Bars -->
+    <rect x="22" y="48" width="224" height="24" rx="8" fill="#E6F0F6"/>
+    <rect x="22" y="48" width="186" height="24" rx="8" fill="#659EB9" fill-opacity="0.34"/>
+    <circle cx="36" cy="60" r="4" fill="#517D94"/>
+
+    <rect x="22" y="84" width="224" height="24" rx="8" fill="#EBF3F8"/>
+    <rect x="22" y="84" width="148" height="24" rx="8" fill="#659EB9" fill-opacity="0.46"/>
+    <circle cx="36" cy="96" r="4" fill="#517D94"/>
+
+    <rect x="22" y="120" width="224" height="24" rx="8" fill="#F0F6FA"/>
+    <rect x="22" y="120" width="112" height="24" rx="8" fill="#659EB9" fill-opacity="0.6"/>
+    <circle cx="36" cy="132" r="4" fill="#517D94"/>
+
+    <rect x="22" y="156" width="224" height="24" rx="8" fill="#F3F8FA"/>
+    <rect x="22" y="156" width="84" height="24" rx="8" fill="#517D94" fill-opacity="0.82"/>
+    <circle cx="36" cy="168" r="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Connector Arrow -->
+  <path d="M416 147H450" stroke="#659EB9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M443 141L451 147L443 153" stroke="#659EB9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Creator Brief Checklist Card -->
+  <g transform="translate(464 56)">
+    <rect width="200" height="182" rx="20" fill="#FFFFFF" fill-opacity="0.95" stroke="#C4D7E5" stroke-width="1.6"/>
+    <!-- Creator Avatar + Pill -->
+    <circle cx="38" cy="40" r="15" fill="#DCECF4" stroke="#659EB9" stroke-width="1.5"/>
+    <circle cx="38" cy="36" r="4.5" fill="#517D94" fill-opacity="0.7"/>
+    <path d="M29 48C31 44 34 42.5 38 42.5C42 42.5 45 44 47 48" stroke="#517D94" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="64" y="31" width="90" height="8" rx="4" fill="#517D94" fill-opacity="0.72"/>
+    <rect x="64" y="45" width="62" height="6" rx="3" fill="#C4D7E5"/>
+
+    <!-- Checklist rows -->
+    <g transform="translate(24 76)">
+      <rect width="16" height="16" rx="5" fill="#517D94"/>
+      <path d="M4 8L6.8 10.8L12 5.4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="26" y="4" width="114" height="8" rx="4" fill="#CBDCE6"/>
+    </g>
+    <g transform="translate(24 108)">
+      <rect width="16" height="16" rx="5" fill="#517D94"/>
+      <path d="M4 8L6.8 10.8L12 5.4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="26" y="4" width="96" height="8" rx="4" fill="#CBDCE6"/>
+    </g>
+    <g transform="translate(24 140)">
+      <rect width="16" height="16" rx="5" fill="#E3EFF6" stroke="#659EB9" stroke-width="1.4"/>
+      <rect x="26" y="4" width="124" height="8" rx="4" fill="#DCE8EF"/>
+    </g>
+  </g>
+</svg>

@@ -16,7 +16,7 @@ const base = process.env.BASE_PATH || '/';
 export default defineConfig({
   site,
   base,
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   integrations: [
     sitemap({
       changefreq: 'weekly',

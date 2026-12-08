@@ -17,6 +17,8 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     /** 标注可同步的分发渠道，方便 Obsidian 写作管理 */
     channels: z.array(z.string()).default(['个人博客']),
+    /** 可选：自定义文章分享封面图（如 /images/...），不填则使用全站默认 OG 图 */
+    ogImage: z.string().optional(),
   }),
 });
 

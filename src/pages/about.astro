@@ -50,7 +50,7 @@ const toolSections = [
   description="关于 Ginger Yu：人口学与社会学背景，内容增长与品牌营销实践者，探索数据、内容、SEO/GEO 与 AI 工作流。"
   breadcrumbs={[
     { name: '首页', url: withBase('/') },
-    { name: '关于我', url: withBase('/about') },
+    { name: '关于我', url: withBase('/about/') },
   ]}
 >
   <!-- Top Back Pill -->
@@ -179,7 +179,7 @@ const toolSections = [
             const { minutes } = estimateReadingTime(post.body);
             return (
               <a
-                href={withBase(`/blog/${post.id}`)}
+                href={withBase(`/blog/${post.id}/`)}
                 class="group snap-start shrink-0 w-[280px] sm:w-[320px] rounded-2xl border pure-border pure-bg p-5 flex flex-col justify-between gap-4 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.22)] transition-all"
               >
                 <div class="space-y-2">

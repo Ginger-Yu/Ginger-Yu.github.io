@@ -83,7 +83,7 @@ const skillRows = [
 
       <!-- Signature Floating Status Pill with Pulsing Green Dot -->
       <a
-        href={withBase('/blog/seo-to-geo-personal-site-lab')}
+        href={withBase('/blog/seo-to-geo-personal-site-lab/')}
         class="inline-flex items-center gap-x-2.5 rounded-full border pure-border pure-bg px-4 py-2 text-sm shadow-xs hover:shadow-md transition-all"
       >
         <span class="relative flex h-2 w-2">
@@ -108,7 +108,7 @@ const skillRows = [
           <p class="text-[15px] pure-muted-fg leading-relaxed">
             人口学、社会学背景，对「人怎么想、数据怎么说」一直很感兴趣。做过 C 端社媒内容和投流复盘，也在 B 端企业级 AI 团队写过不少产品与行业故事。最近把这里当成自己的试验田，一边记点平时做内容和研究的思考，一边练手 SEO 和 GEO。
           </p>
-          <a href={withBase('/about')} class="pure-btn w-fit self-end mt-1">
+          <a href={withBase('/about/')} class="pure-btn w-fit self-end mt-1">
             <span>更多关于我</span>
             <span aria-hidden="true">›</span>
           </a>
@@ -125,7 +125,7 @@ const skillRows = [
             {posts.map((post) => (
               <li class="min-w-0">
                 <a
-                  href={withBase(`/blog/${post.id}`)}
+                  href={withBase(`/blog/${post.id}/`)}
                   class="group flex w-full min-w-0 items-center justify-between gap-3 rounded-2xl border pure-border pure-bg px-5 py-2.5 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.2)] transition-all"
                 >
                   <div class="flex flex-1 flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0 overflow-hidden">
@@ -149,7 +149,7 @@ const skillRows = [
               </li>
             ))}
           </ul>
-          <a href={withBase('/blog')} class="pure-btn w-fit self-end mt-1">
+          <a href={withBase('/blog/')} class="pure-btn w-fit self-end mt-1">
             <span>更多文章</span>
             <span aria-hidden="true">›</span>
           </a>
@@ -165,7 +165,7 @@ const skillRows = [
           <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {featuredProjects.map((project) => (
               <a
-                href={withBase(`/projects/${project.id}`)}
+                href={withBase(`/projects/${project.id}/`)}
                 class="project-card group block text-left focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
               >
                 <img
@@ -185,7 +185,7 @@ const skillRows = [
               </a>
             ))}
           </div>
-          <a href={withBase('/projects')} class="pure-btn w-fit self-end mt-1">
+          <a href={withBase('/projects/')} class="pure-btn w-fit self-end mt-1">
             <span>全部 {PROJECTS.length} 项交互作品</span>
             <span aria-hidden="true">›</span>
           </a>

@@ -24,6 +24,7 @@ export const SITE = {
   status: 'SEO / GEO 实验进行中',
   email: 'yujingjie0120@126.com',
   lang: 'zh-CN',
+  defaultOgImage: '/images/og-default.png',
   socials: [
     {
       id: 'email',
@@ -60,11 +61,17 @@ export const SITE = {
   ] as SocialItem[],
   nav: [
     { label: '首页', href: '/' },
-    { label: '博客', href: '/blog' },
-    { label: '作品集', href: '/projects' },
-    { label: '关于我', href: '/about' },
+    { label: '博客', href: '/blog/' },
+    { label: '作品集', href: '/projects/' },
+    { label: '关于我', href: '/about/' },
   ] as NavItem[],
 } as const;
+
+export function getSameAsUrls(): string[] {
+  return SITE.socials
+    .map((item) => item.href)
+    .filter((href): href is string => Boolean(href && /^https?:\/\//i.test(href)));
+}
 
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || '/';

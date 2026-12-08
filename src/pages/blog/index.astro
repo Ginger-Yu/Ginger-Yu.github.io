@@ -12,7 +12,7 @@ const tags = getAllTagsWithCount(posts);
   description="Ginger Yu 的博客与数字花园：记录 SEO/GEO 搜索增长实验、ToB/ToC 内容运营方法论、AI 视觉与提效工作流，以及人口学与社会科学数据观察。"
   breadcrumbs={[
     { name: '首页', url: withBase('/') },
-    { name: '博客', url: withBase('/blog') },
+    { name: '博客', url: withBase('/blog/') },
   ]}
 >
   <!-- Top Back Pill (Signature Astro Pure CommonPage style) -->
@@ -70,7 +70,7 @@ const tags = getAllTagsWithCount(posts);
               >
                 <article class="group relative rounded-2xl border pure-border pure-bg px-5 py-4 sm:py-5 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.2)] transition-all">
                   <a
-                    href={withBase(`/blog/${post.id}`)}
+                    href={withBase(`/blog/${post.id}/`)}
                     class="flex flex-col gap-1.5 focus:outline-none"
                   >
                     <time

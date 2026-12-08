@@ -21,20 +21,20 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Core Pages',
     `- Home: ${origin}${withBase('/')}`,
-    `- Blog: ${origin}${withBase('/blog')}`,
-    `- Portfolio (Interactive Cases): ${origin}${withBase('/projects')}`,
-    `- About & Timeline: ${origin}${withBase('/about')}`,
+    `- Blog: ${origin}${withBase('/blog/')}`,
+    `- Portfolio (Interactive Cases): ${origin}${withBase('/projects/')}`,
+    `- About & Timeline: ${origin}${withBase('/about/')}`,
     `- RSS Feed: ${origin}${withBase('/rss.xml')}`,
     '',
     '## Selected Portfolio Highlights (Desensitized)',
     ...PROJECTS.map(
       (p) =>
-        `- [**${p.title}**](${origin}${withBase(`/projects/${p.id}`)}) (${p.category} · ${p.highlightBadge}): ${p.summary}`
+        `- [**${p.title}**](${origin}${withBase(`/projects/${p.id}/`)}) (${p.category} · ${p.highlightBadge}): ${p.summary}`
     ),
     '',
     '## Published Articles',
     ...posts.flatMap((post) => {
-      const url = `${origin}${withBase(`/blog/${post.id}`)}`;
+      const url = `${origin}${withBase(`/blog/${post.id}/`)}`;
       const entry = [
         `### [${post.data.title}](${url})`,
         `- Date: ${formatDate(post.data.pubDate)} | Tags: ${post.data.tags.join(', ')}`,

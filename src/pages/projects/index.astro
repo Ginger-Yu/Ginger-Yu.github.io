@@ -9,7 +9,7 @@ import { withBase } from '../../site.config';
   description="Ginger Yu 的交互式内容增长与品牌营销作品集：覆盖小红书原生爆文、信息流与百度 SEM 双投放、ToB 企业级 AI 全矩阵内容重构、新品 GTM 与 AIGC 视觉规范。"
   breadcrumbs={[
     { name: '首页', url: withBase('/') },
-    { name: '作品集', url: withBase('/projects') },
+    { name: '作品集', url: withBase('/projects/') },
   ]}
 >
   <!-- Top Back Pill -->
@@ -68,7 +68,7 @@ import { withBase } from '../../site.config';
           {PROJECTS.map((project) => (
             <div data-project-card data-category={project.category}>
               <a
-                href={withBase(`/projects/${project.id}`)}
+                href={withBase(`/projects/${project.id}/`)}
                 class="project-card group block w-full h-full text-left focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
               >
                 <img
@@ -103,7 +103,7 @@ import { withBase } from '../../site.config';
             本页所有案例数据均沿用商业脱敏口径，聚焦展示我的<strong class="pure-fg font-medium">问题拆解逻辑、内容策略方法、执行沉淀物与可验证结果</strong>。
           </p>
           <p>
-            如需交流完整复盘报告、原始方案框架或合作机会，欢迎直接通过 <a href={withBase('/about')} class="pure-primary underline underline-offset-4">关于我</a> 页面中的方式联系。
+            如需交流完整复盘报告、原始方案框架或合作机会，欢迎直接通过 <a href={withBase('/about/')} class="pure-primary underline underline-offset-4">关于我</a> 页面中的方式联系。
           </p>
         </div>
       </section>

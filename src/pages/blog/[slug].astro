@@ -37,7 +37,7 @@ const { Content, headings } = await render(post);
 const { words, minutes } = estimateReadingTime(post.body);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
-const canonicalPath = withBase(`/blog/${post.id}`);
+const canonicalPath = withBase(`/blog/${post.id}/`);
 ---
 
 <BaseLayout
@@ -48,14 +48,15 @@ const canonicalPath = withBase(`/blog/${post.id}`);
   pubDate={post.data.pubDate}
   updatedDate={post.data.updatedDate}
   tags={post.data.tags}
+  ogImage={post.data.ogImage ? withBase(post.data.ogImage) : undefined}
   breadcrumbs={[
     { name: '首页', url: withBase('/') },
-    { name: '博客', url: withBase('/blog') },
+    { name: '博客', url: withBase('/blog/') },
     { name: post.data.title, url: canonicalPath },
   ]}
 >
   <!-- Top Back Pill -->
-  <a href={withBase('/blog')} class="pure-btn">
+  <a href={withBase('/blog/')} class="pure-btn">
     <span aria-hidden="true">‹</span>
     <span>返回博客</span>
   </a>
@@ -122,7 +123,7 @@ const canonicalPath = withBase(`/blog/${post.id}`);
               <>
                 {i > 0 && <span>·</span>}
                 <a
-                  href={`${withBase('/blog')}?tag=${encodeURIComponent(tag)}`}
+                  href={`${withBase('/blog/')}?tag=${encodeURIComponent(tag)}`}
                   class="hover:underline underline-offset-4 hover:text-[hsl(var(--primary))]"
                 >
                   {tag}
@@ -180,7 +181,7 @@ const canonicalPath = withBase(`/blog/${post.id}`);
               继续阅读
             </h2>
             <a
-              href={withBase('/blog')}
+              href={withBase('/blog/')}
               class="text-xs pure-muted-fg hover:text-[hsl(var(--primary))] transition-colors"
             >
               全部文章 ›
@@ -193,7 +194,7 @@ const canonicalPath = withBase(`/blog/${post.id}`);
               return (
                 <li>
                   <a
-                    href={withBase(`/blog/${rel.id}`)}
+                    href={withBase(`/blog/${rel.id}/`)}
                     class="group flex items-start justify-between gap-4 rounded-2xl border pure-border pure-bg px-5 py-3.5 hover:bg-[hsl(var(--muted))] hover:border-[hsl(var(--foreground)/0.2)] transition-all"
                   >
                     <div class="min-w-0 space-y-1">

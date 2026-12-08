@@ -53,3 +53,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wait for GitHub Pages CDN propagation
+        run: sleep 15
+
+      - name: Submit sitemap URLs to Bing IndexNow
+        env:
+          SITE_URL: https://ginger-yu.github.io
+          INDEXNOW_KEY: 10a40f76ed68058319a5878ea9917a68
+        run: node scripts/submit-indexnow.mjs

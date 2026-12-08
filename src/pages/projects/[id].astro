@@ -23,7 +23,7 @@ interface Props {
 }
 
 const { project, prevProject, nextProject, otherProjects } = Astro.props;
-const canonicalPath = withBase(`/projects/${project.id}`);
+const canonicalPath = withBase(`/projects/${project.id}/`);
 ---
 
 <BaseLayout
@@ -32,12 +32,12 @@ const canonicalPath = withBase(`/projects/${project.id}`);
   canonicalPath={canonicalPath}
   breadcrumbs={[
     { name: '首页', url: withBase('/') },
-    { name: '作品集', url: withBase('/projects') },
+    { name: '作品集', url: withBase('/projects/') },
     { name: project.title, url: canonicalPath },
   ]}
 >
   <!-- Top Back Pill (Identical to Blog & About pages) -->
-  <a href={withBase('/projects')} class="pure-btn">
+  <a href={withBase('/projects/')} class="pure-btn">
     <span aria-hidden="true">‹</span>
     <span>返回作品集</span>
   </a>
@@ -71,7 +71,7 @@ const canonicalPath = withBase(`/projects/${project.id}`);
           {otherProjects.map((item) => (
             <li>
               <a
-                href={withBase(`/projects/${item.id}`)}
+                href={withBase(`/projects/${item.id}/`)}
                 class="block px-2.5 py-1.5 rounded-lg pure-muted-fg hover:text-[hsl(var(--primary))] hover:bg-[hsl(var(--muted))] transition-colors line-clamp-1"
               >
                 {item.title}
@@ -197,7 +197,7 @@ const canonicalPath = withBase(`/projects/${project.id}`);
           class="pt-8 border-t pure-border flex flex-col sm:flex-row sm:justify-between gap-2.5"
         >
           <a
-            href={withBase(`/projects/${prevProject.id}`)}
+            href={withBase(`/projects/${prevProject.id}/`)}
             class="group flex items-center gap-2 rounded-xl px-4 py-2.5 hover:bg-[hsl(var(--muted))] transition-colors max-w-full sm:max-w-[48%]"
           >
             <span class="pure-muted-fg group-hover:-translate-x-0.5 transition-transform">←</span>
@@ -205,7 +205,7 @@ const canonicalPath = withBase(`/projects/${project.id}`);
           </a>
 
           <a
-            href={withBase(`/projects/${nextProject.id}`)}
+            href={withBase(`/projects/${nextProject.id}/`)}
             class="group flex items-center justify-end gap-2 rounded-xl px-4 py-2.5 hover:bg-[hsl(var(--muted))] transition-colors max-w-full sm:max-w-[48%]"
           >
             <span class="text-sm font-medium pure-fg truncate">{nextProject.title}</span>

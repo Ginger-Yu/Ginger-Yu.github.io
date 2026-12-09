@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { SITE, withBase } from '../site.config';
-import { PROJECTS } from '../data/projects';
 import { getPublishedPosts, formatDate } from '../utils/blog';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -22,15 +21,8 @@ export const GET: APIRoute = async ({ site }) => {
     '## Core Pages',
     `- Home: ${origin}${withBase('/')}`,
     `- Blog: ${origin}${withBase('/blog/')}`,
-    `- Portfolio (Interactive Cases): ${origin}${withBase('/projects/')}`,
     `- About & Timeline: ${origin}${withBase('/about/')}`,
     `- RSS Feed: ${origin}${withBase('/rss.xml')}`,
-    '',
-    '## Selected Portfolio Highlights (Desensitized)',
-    ...PROJECTS.map(
-      (p) =>
-        `- [**${p.title}**](${origin}${withBase(`/projects/${p.id}/`)}) (${p.category} · ${p.highlightBadge}): ${p.summary}`
-    ),
     '',
     '## Published Articles',
     ...posts.flatMap((post) => {

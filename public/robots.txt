@@ -1,37 +1,64 @@
 # =============================================================
 # robots.txt — SEO & GEO 实验场配置
-# 允许主流传统搜索引擎与 AI 检索爬虫抓取公开内容，方便观测收录与引用效果
-# 上线到你的自定义域名或 GitHub Pages 后，记得把下方 Sitemap URL 替换为真实域名
+# 允许搜索引擎与 AI 检索爬虫抓取博客与主页公开内容；
+# 明确禁止抓取作品集页面（/projects/）及作品集专属配图目录。
 # =============================================================
 
 User-agent: *
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 # 传统搜索引擎爬虫
 User-agent: Googlebot
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
-# AI 搜索与 GEO 引用爬虫（主动开放以测试生成式搜索引用）
+# AI 搜索与 GEO 引用爬虫（仅开放博客与主页，屏蔽作品集）
 User-agent: GPTBot
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /projects/
+Disallow: /images/portfolio/
+Disallow: /images/portfolio-articles/
 
 # 站点地图与 LLM 索引说明
 Sitemap: https://ginger-yu.github.io/sitemap-index.xml

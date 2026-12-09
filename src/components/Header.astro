@@ -31,6 +31,7 @@ function isActive(href: string): boolean {
         return (
           <a
             href={withBase(item.href)}
+            rel={item.href.startsWith('/projects') ? 'nofollow' : undefined}
             aria-current={active ? 'page' : undefined}
             class:list={[
               'px-3 py-1.5 text-[15px] font-medium transition-colors',
@@ -102,6 +103,7 @@ function isActive(href: string): boolean {
       return (
         <a
           href={withBase(item.href)}
+          rel={item.href.startsWith('/projects') ? 'nofollow' : undefined}
           class:list={[
             'px-3.5 py-2 rounded-xl text-sm font-medium transition-colors',
             active

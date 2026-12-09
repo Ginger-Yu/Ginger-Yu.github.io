@@ -19,6 +19,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      filter: (page) => !page.includes('/projects/'),
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),

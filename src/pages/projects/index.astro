@@ -1,12 +1,42 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { PROJECTS, PROJECT_CATEGORIES } from '../../data/projects';
+import ArticleBlocks from '../../components/ArticleBlocks.astro';
+import {
+  PORTFOLIO_SECTIONS,
+  WRITING_COLUMNS,
+  LAUNCH_MARKETING_IDS,
+  VIDEO_DEMOS,
+  SOCIAL_OPS_CASES,
+  ALL_PORTFOLIO_ARTICLE_ORDER,
+  getArticle,
+  getArticleFirstImage,
+} from '../../data/portfolio';
 import { withBase } from '../../site.config';
+
+const qqOverview = getArticle(LAUNCH_MARKETING_IDS.overview);
+const qqMain1 = getArticle(LAUNCH_MARKETING_IDS.main1);
+const qqMain2 = getArticle(LAUNCH_MARKETING_IDS.main2);
+const qqScenario = getArticle(LAUNCH_MARKETING_IDS.scenario);
+const qqPlan = getArticle(LAUNCH_MARKETING_IDS.plan);
+
+const allOrderedArticles = ALL_PORTFOLIO_ARTICLE_ORDER.map((id) => getArticle(id));
+const readerMetaMap = Object.fromEntries(
+  allOrderedArticles.map((art) => [
+    art.id,
+    {
+      id: art.id,
+      title: art.title,
+      category: art.category,
+      permalink: withBase(`/projects/${art.id}/`),
+    },
+  ])
+);
 ---
 
 <BaseLayout
   title="作品集"
-  description="Ginger Yu 的交互式内容增长与品牌营销作品集：覆盖小红书原生爆文、信息流与百度 SEM 双投放、ToB 企业级 AI 全矩阵内容重构、新品 GTM 与 AIGC 视觉规范。"
+  description="Ginger Yu 的作品集：多类型内容撰写、新品营销能力、AIGC 与视频剪辑、新媒体平台运营。"
+  noindex={true}
   breadcrumbs={[
     { name: '首页', url: withBase('/') },
     { name: '作品集', url: withBase('/projects/') },
@@ -18,116 +48,686 @@ import { withBase } from '../../site.config';
     <span>返回</span>
   </a>
 
-  <!-- Exact Astro Pure CommonPage Two-Column Layout -->
-  <main class="mt-6 items-start gap-x-10 md:flex">
-    <!-- Right Sticky TOC Sidebar (md:order-2) -->
-    <aside
-      id="sidebar"
-      aria-label="页面目录"
-      class="hidden md:block md:order-2 sticky top-20 basis-60 shrink-0"
-    >
-      <h2 class="text-xs font-medium uppercase tracking-wider pure-muted-fg mb-3 px-2.5">
-        目录 · Contents
-      </h2>
-      <nav class="space-y-1 text-sm">
-        <a href="#interactive-cases" class="toc-link active">精选案例</a>
-        <a href="#methodology-note" class="toc-link">阅读与脱敏说明</a>
-      </nav>
-    </aside>
+  <!-- Minimal Page Title -->
+  <header id="content-header" class="mt-6">
+    <h1 class="text-2xl sm:text-3xl font-medium tracking-tight pure-fg">
+      作品集
+    </h1>
+  </header>
 
-    <!-- Left Main Article Column -->
-    <article class="min-w-0 grow">
-      <div id="content-header">
-        <h1 class="text-2xl font-medium sm:text-3xl tracking-tight pure-fg">
-          作品集
-        </h1>
+  <!-- Sticky Top 4-Section Navigation -->
+  <nav
+    id="portfolio-subnav"
+    aria-label="作品集板块导航"
+    class="sticky top-16 sm:top-[4.25rem] z-40 mt-6 -mx-1 px-1 transition-[top] duration-200"
+  >
+    <div class="rounded-2xl border pure-border bg-[hsl(var(--background))]/88 dark:bg-[hsl(var(--muted))]/88 backdrop-blur-md p-1.5 shadow-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        {PORTFOLIO_SECTIONS.map((sec, idx) => (
+          <a
+            href={`#${sec.id}`}
+            data-subnav-link={sec.id}
+            class:list={[
+              'subnav-pill flex items-center justify-center rounded-xl px-3 py-2 text-xs sm:text-[13.5px] font-medium transition-all truncate',
+              idx === 0
+                ? 'bg-[hsl(var(--primary)/0.13)] text-[hsl(var(--primary))] border border-[hsl(var(--primary)/0.3)]'
+                : 'pure-muted-fg border border-transparent hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]',
+            ]}
+          >
+            {sec.label}
+          </a>
+        ))}
       </div>
+    </div>
+  </nav>
 
-      <!-- Category Filter Chips -->
-      <section id="interactive-cases" class="mt-7 scroll-mt-24">
-        <div class="flex flex-wrap items-center gap-2 mb-5" role="tablist" aria-label="按类别筛选作品">
-          {PROJECT_CATEGORIES.map((cat, idx) => {
-            const count = cat === '全部' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
-            return (
+  <main class="mt-12 space-y-24 pb-10">
+    <!-- ================================================================
+         SECTION 01: 多类型内容撰写
+         ================================================================ -->
+    <section id="writing" class="scroll-mt-32">
+      <h2 class="text-center text-xl sm:text-2xl font-medium tracking-tight pure-fg">
+        多类型内容撰写
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
+        {WRITING_COLUMNS.map((col) => (
+          <div class="flex flex-col gap-3.5">
+            <!-- Refined Centered Column Heading -->
+            <div class="flex items-center justify-center rounded-xl border border-[hsl(var(--primary)/0.22)] bg-[hsl(var(--primary)/0.07)] dark:bg-[hsl(var(--primary)/0.1)] py-2.5 px-4">
+              <h3 class="text-sm font-medium tracking-wide pure-primary text-center">
+                {col.title}
+              </h3>
+            </div>
+
+            <!-- 3 Clean Article Cards -->
+            <div class="flex flex-col gap-3.5">
+              {col.articleIds.map((artId) => {
+                const art = getArticle(artId);
+                return (
+                  <button
+                    type="button"
+                    data-open-article={art.id}
+                    class="group w-full text-left rounded-2xl border pure-border pure-bg p-5 hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between min-h-[176px]"
+                  >
+                    <div>
+                      <h4 class="text-[15px] font-medium pure-fg leading-snug line-clamp-2 group-hover:text-[hsl(var(--primary))] transition-colors">
+                        {art.title}
+                      </h4>
+                      <p class="mt-2.5 text-[13px] pure-muted-fg leading-relaxed line-clamp-3">
+                        {art.excerpt}
+                      </p>
+                    </div>
+
+                    <div class="mt-4 flex justify-end">
+                      <span class="text-xs pure-primary font-medium group-hover:translate-x-0.5 transition-transform">
+                        阅读全文 ›
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 02: 新品营销能力
+         ================================================================ -->
+    <section id="launch-marketing" class="scroll-mt-32">
+      <h2 class="text-center text-xl sm:text-2xl font-medium tracking-tight pure-fg">
+        新品营销能力
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <!-- Col 1: 产品文案表述 -->
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center justify-center rounded-xl border border-[hsl(var(--primary)/0.22)] bg-[hsl(var(--primary)/0.07)] dark:bg-[hsl(var(--primary)/0.1)] py-2.5 px-4">
+            <h3 class="text-sm font-medium tracking-wide pure-primary text-center">
+              产品文案表述
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            data-open-article={qqOverview.id}
+            class="group flex-1 w-full text-left rounded-2xl border pure-border pure-bg overflow-hidden hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-pointer flex flex-col"
+          >
+            {getArticleFirstImage(qqOverview) && (
+              <div class="h-40 w-full overflow-hidden border-b pure-border bg-[hsl(var(--muted))]">
+                <img
+                  src={withBase(getArticleFirstImage(qqOverview)!)}
+                  alt={qqOverview.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+            )}
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-[15px] font-medium pure-fg leading-snug group-hover:text-[hsl(var(--primary))] transition-colors">
+                  {qqOverview.title}
+                </h4>
+                <p class="mt-3 text-[13px] pure-muted-fg leading-relaxed line-clamp-5">
+                  {qqOverview.excerpt}
+                </p>
+              </div>
+
+              <div class="mt-5 flex justify-end">
+                <span class="text-xs pure-primary font-medium group-hover:translate-x-0.5 transition-transform">
+                  阅读全文 ›
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Col 2: 产品解读 (主文 1 & 主文 2) -->
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center justify-center rounded-xl border border-[hsl(var(--primary)/0.22)] bg-[hsl(var(--primary)/0.07)] dark:bg-[hsl(var(--primary)/0.1)] py-2.5 px-4">
+            <h3 class="text-sm font-medium tracking-wide pure-primary text-center">
+              产品解读
+            </h3>
+          </div>
+
+          <div class="flex-1 flex flex-col gap-3.5">
+            {[qqMain1, qqMain2].map((art) => (
               <button
                 type="button"
-                role="tab"
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                data-filter-cat={cat}
-                class:list={['cat-filter-btn pure-chip cursor-pointer', idx === 0 && 'active']}
+                data-open-article={art.id}
+                class="group flex-1 w-full text-left rounded-2xl border pure-border pure-bg p-5 hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between"
               >
-                <span>{cat}</span>
-                <span class="font-mono text-[11px] opacity-75">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <!-- Exact Astro Pure 2-col .project-card Grid -->
-        <div id="projects-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <div data-project-card data-category={project.category}>
-              <a
-                href={withBase(`/projects/${project.id}/`)}
-                class="project-card group block w-full h-full text-left focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
-              >
-                <img
-                  src={withBase(project.cover)}
-                  alt={project.title}
-                  loading="lazy"
-                  class="absolute inset-0 h-full w-full object-cover object-top opacity-92 group-hover:opacity-100 group-hover:scale-[1.02] dark:opacity-75 dark:group-hover:opacity-90 transition-all duration-300"
-                />
-                <div class="project-card-fg flex h-full flex-col justify-end pt-42 px-5 pb-4">
-                  <h2 class="text-base font-medium pure-fg leading-snug group-hover:text-[hsl(var(--primary))] transition-colors">
-                    {project.title}
-                  </h2>
-                  <p class="mt-1.5 text-xs pure-muted-fg line-clamp-2 leading-relaxed">
-                    {project.summary}
+                <div>
+                  <h4 class="text-[15px] font-medium pure-fg leading-snug line-clamp-2 group-hover:text-[hsl(var(--primary))] transition-colors">
+                    {art.title}
+                  </h4>
+                  <p class="mt-2.5 text-[13px] pure-muted-fg leading-relaxed line-clamp-3">
+                    {art.excerpt}
                   </p>
-                  <div class="mt-3 pt-2.5 border-t pure-border/70 flex items-center justify-between text-xs">
-                    <span class="pure-muted-fg truncate">{project.period}</span>
-                    <span class="pure-primary font-medium shrink-0">查看详情 ›</span>
-                  </div>
                 </div>
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      <!-- Desensitization Note -->
-      <section id="methodology-note" class="mt-12 scroll-mt-24">
-        <h2 class="text-xl font-medium pure-fg mb-3">阅读与脱敏说明</h2>
-        <div class="rounded-2xl border pure-border pure-muted p-5 text-sm pure-muted-fg leading-relaxed space-y-2">
-          <p>
-            本页所有案例数据均沿用商业脱敏口径，聚焦展示我的<strong class="pure-fg font-medium">问题拆解逻辑、内容策略方法、执行沉淀物与可验证结果</strong>。
-          </p>
-          <p>
-            如需交流完整复盘报告、原始方案框架或合作机会，欢迎直接通过 <a href={withBase('/about/')} class="pure-primary underline underline-offset-4">关于我</a> 页面中的方式联系。
-          </p>
+                <div class="mt-4 flex justify-end">
+                  <span class="text-xs pure-primary font-medium group-hover:translate-x-0.5 transition-transform">
+                    阅读全文 ›
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
-      </section>
-    </article>
+
+        <!-- Col 3: 场景文章 -->
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center justify-center rounded-xl border border-[hsl(var(--primary)/0.22)] bg-[hsl(var(--primary)/0.07)] dark:bg-[hsl(var(--primary)/0.1)] py-2.5 px-4">
+            <h3 class="text-sm font-medium tracking-wide pure-primary text-center">
+              场景文章
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            data-open-article={qqScenario.id}
+            class="group flex-1 w-full text-left rounded-2xl border pure-border pure-bg overflow-hidden hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-pointer flex flex-col"
+          >
+            {getArticleFirstImage(qqScenario) && (
+              <div class="h-40 w-full overflow-hidden border-b pure-border bg-[hsl(var(--muted))]">
+                <img
+                  src={withBase(getArticleFirstImage(qqScenario)!)}
+                  alt={qqScenario.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+            )}
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-[15px] font-medium pure-fg leading-snug group-hover:text-[hsl(var(--primary))] transition-colors">
+                  {qqScenario.title}
+                </h4>
+                <p class="mt-3 text-[13px] pure-muted-fg leading-relaxed line-clamp-5">
+                  {qqScenario.excerpt}
+                </p>
+              </div>
+
+              <div class="mt-5 flex justify-end">
+                <span class="text-xs pure-primary font-medium group-hover:translate-x-0.5 transition-transform">
+                  阅读全文 ›
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Col 4: 新品上新营销规划 -->
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center justify-center rounded-xl border border-[hsl(var(--primary)/0.22)] bg-[hsl(var(--primary)/0.07)] dark:bg-[hsl(var(--primary)/0.1)] py-2.5 px-4">
+            <h3 class="text-sm font-medium tracking-wide pure-primary text-center">
+              新品上新营销规划
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            data-open-article={qqPlan.id}
+            class="group flex-1 w-full text-left rounded-2xl border pure-border pure-bg p-5 hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <h4 class="text-[15px] font-medium pure-fg leading-snug group-hover:text-[hsl(var(--primary))] transition-colors">
+                {qqPlan.title}
+              </h4>
+              <p class="mt-3 text-[13px] pure-muted-fg leading-relaxed line-clamp-[10]">
+                {qqPlan.excerpt}
+              </p>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+              <span class="text-xs pure-primary font-medium group-hover:translate-x-0.5 transition-transform">
+                阅读全文 ›
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 03: AIGC 与视频剪辑能力
+         ================================================================ -->
+    <section id="video-aigc" class="scroll-mt-32">
+      <h2 class="text-center text-xl sm:text-2xl font-medium tracking-tight pure-fg">
+        AIGC 与视频剪辑能力
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        {VIDEO_DEMOS.map((demo) => (
+          <div class="rounded-2xl border pure-border pure-bg overflow-hidden">
+            {demo.status === 'ready' && demo.videoSrc ? (
+              <div class="aspect-[9/16] w-full bg-zinc-950">
+                <video
+                  src={withBase(demo.videoSrc)}
+                  poster={demo.poster ? withBase(demo.poster) : undefined}
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
+              <div class="aspect-[9/16] w-full p-6 flex flex-col items-center justify-center text-center bg-gradient-to-b from-[hsl(var(--primary)/0.06)] via-[hsl(var(--muted)/0.5)] to-[hsl(var(--background))]">
+                <div class="w-12 h-12 rounded-full border border-dashed border-[hsl(var(--primary)/0.45)] bg-[hsl(var(--background))]/85 flex items-center justify-center">
+                  <svg
+                    class="w-4 h-4 pure-primary translate-x-0.5 opacity-80"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
+                  </svg>
+                </div>
+                <h3 class="mt-5 text-[15px] font-medium pure-fg">
+                  {demo.title}
+                </h3>
+                <p class="mt-2 text-xs pure-muted-fg">
+                  即将上线
+                </p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 04: 新媒体平台运营
+         ================================================================ -->
+    <section id="social-ops" class="scroll-mt-32">
+      <h2 class="text-center text-xl sm:text-2xl font-medium tracking-tight pure-fg">
+        新媒体平台运营
+      </h2>
+
+      <div class="mt-8 space-y-8">
+        {SOCIAL_OPS_CASES.map((item) => (
+          <div class="rounded-3xl border pure-border pure-bg p-6 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Left: Natural 3:4 Xiaohongshu Note Screenshots -->
+              <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                {item.notes.map((note) => (
+                  <button
+                    type="button"
+                    data-zoom-src={withBase(note.src)}
+                    data-zoom-alt={note.alt}
+                    data-zoom-caption={note.caption}
+                    class="group text-left rounded-2xl overflow-hidden border pure-border hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-zoom-in flex flex-col"
+                  >
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-white dark:bg-zinc-900">
+                      <img
+                        src={withBase(note.src)}
+                        alt={note.alt}
+                        loading="lazy"
+                        class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </div>
+                    <div class="px-3 py-2.5 bg-[hsl(var(--background))] border-t pure-border text-center">
+                      <div class="text-xs font-medium pure-fg line-clamp-1">
+                        {note.title}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              <!-- Right: Clean Summary, Core Metrics & Supporting Screenshots -->
+              <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-medium pure-fg leading-snug">
+                    {item.title}
+                  </h3>
+                  <p class="mt-3 text-sm pure-muted-fg leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <!-- Metrics -->
+                <dl class="grid grid-cols-3 gap-4 py-4 border-y pure-border">
+                  {item.metrics.map((m) => (
+                    <div>
+                      <dd class="text-lg sm:text-xl font-medium font-mono tracking-tight pure-primary">
+                        {m.value}
+                      </dd>
+                      <dt class="mt-1 text-xs pure-muted-fg leading-snug">{m.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+
+                <!-- Supporting Evidence Images -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {item.evidences.map((ev) => (
+                    <button
+                      type="button"
+                      data-zoom-src={withBase(ev.src)}
+                      data-zoom-alt={ev.alt}
+                      data-zoom-caption={ev.caption}
+                      class="group rounded-2xl overflow-hidden border pure-border pure-bg hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm transition-all cursor-zoom-in text-left"
+                    >
+                      <div class="aspect-[16/10] w-full overflow-hidden bg-white dark:bg-zinc-900">
+                        <img
+                          src={withBase(ev.src)}
+                          alt={ev.alt}
+                          loading="lazy"
+                          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      </div>
+                      <div class="px-3.5 py-2.5 border-t pure-border text-xs font-medium pure-fg text-center group-hover:text-[hsl(var(--primary))] transition-colors">
+                        {ev.title}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   </main>
+
+  <!-- ================================================================
+       PRE-RENDERED FULL ARTICLE TEMPLATES
+       ================================================================ -->
+  {allOrderedArticles.map((art) => (
+    <template id={`tpl-article-${art.id}`}>
+      <ArticleBlocks blocks={art.blocks} articleTitle={art.title} />
+    </template>
+  ))}
+
+  <!-- ================================================================
+       FULL-ARTICLE READER MODAL
+       ================================================================ -->
+  <div
+    id="article-reader-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-title"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-2 sm:p-5 bg-zinc-950/65 backdrop-blur-sm"
+  >
+    <div
+      id="reader-panel"
+      class="relative w-full max-w-3xl max-h-[92dvh] rounded-2xl sm:rounded-3xl border pure-border pure-bg shadow-2xl flex flex-col overflow-hidden"
+    >
+      <!-- Sticky Reader Top Bar -->
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b pure-border bg-[hsl(var(--background))]/95 backdrop-blur-md shrink-0">
+        <span
+          id="reader-category"
+          class="px-2.5 py-0.5 rounded-lg bg-[hsl(var(--primary)/0.1)] pure-primary text-xs font-medium shrink-0"
+        ></span>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a
+            id="reader-permalink"
+            href="#"
+            title="在独立页面打开此文"
+            class="hidden sm:inline-flex items-center gap-1 rounded-lg border pure-border px-2.5 py-1 text-xs pure-muted-fg hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))] transition-colors"
+          >
+            <span>独立页</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            id="reader-close"
+            type="button"
+            aria-label="关闭全文阅读"
+            class="w-8 h-8 rounded-lg border pure-border flex items-center justify-center pure-muted-fg hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Full Article Body -->
+      <div id="reader-scroll" class="flex-1 overflow-y-auto custom-scroll px-5 sm:px-9 py-6 sm:py-8">
+        <header class="pb-5 mb-6 border-b pure-border">
+          <h2 id="reader-title" class="text-xl sm:text-2xl font-medium pure-fg leading-snug tracking-tight"></h2>
+        </header>
+        <div id="reader-content"></div>
+      </div>
+
+      <!-- Sticky Reader Bottom Prev / Next Bar -->
+      <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t pure-border bg-[hsl(var(--muted))]/55 shrink-0 text-xs">
+        <button
+          id="reader-prev"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 pure-muted-fg hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--background))] transition-colors cursor-pointer max-w-[46%]"
+        >
+          <span aria-hidden="true">←</span>
+          <span id="reader-prev-label" class="truncate">上一篇</span>
+        </button>
+
+        <button
+          id="reader-next"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 pure-muted-fg hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--background))] transition-colors cursor-pointer max-w-[46%]"
+        >
+          <span id="reader-next-label" class="truncate">下一篇</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       IMAGE ZOOM LIGHTBOX
+       ================================================================ -->
+  <div
+    id="media-lightbox"
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-8 bg-zinc-950/90 backdrop-blur-md cursor-zoom-out"
+  >
+    <button
+      id="mlb-close"
+      type="button"
+      aria-label="关闭图片预览"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <figure
+      class="max-w-5xl max-h-[88vh] flex flex-col items-center gap-3 cursor-default"
+      onclick="event.stopPropagation()"
+    >
+      <img
+        id="mlb-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-[78vh] object-contain rounded-xl shadow-2xl bg-white"
+      />
+      <figcaption id="mlb-caption" class="text-xs sm:text-sm text-zinc-200 text-center max-w-2xl"></figcaption>
+    </figure>
+  </div>
 </BaseLayout>
 
-<script>
-  const filterBtns = Array.from(document.querySelectorAll('.cat-filter-btn'));
-  const cards = Array.from(document.querySelectorAll('[data-project-card]'));
+<script define:vars={{ readerMetaMap, articleOrder: ALL_PORTFOLIO_ARTICLE_ORDER }}>
+  // 1. Sync Sticky Subnav offset with auto-hiding #site-header
+  const siteHeader = document.getElementById('site-header');
+  const subnav = document.getElementById('portfolio-subnav');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetCat = btn.getAttribute('data-filter-cat');
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      cards.forEach((card) => {
-        const cat = card.getAttribute('data-category');
-        const show = targetCat === '全部' || cat === targetCat;
-        card.classList.toggle('hidden', !show);
-      });
+  function syncSubnavTop() {
+    if (!siteHeader || !subnav) return;
+    const headerHidden = siteHeader.classList.contains('header-hidden');
+    subnav.style.top = headerHidden ? '0.75rem' : '4.25rem';
+  }
+  if (siteHeader) {
+    new MutationObserver(syncSubnavTop).observe(siteHeader, {
+      attributes: true,
+      attributeFilter: ['class'],
     });
+  }
+  window.addEventListener('scroll', syncSubnavTop, { passive: true });
+  syncSubnavTop();
+
+  // 2. Scroll-spy for the 4 top sticky anchor buttons
+  const subnavLinks = Array.from(document.querySelectorAll('[data-subnav-link]'));
+  const sectionIds = subnavLinks.map((el) => el.getAttribute('data-subnav-link')).filter(Boolean);
+  const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+  function setActiveSubnav(activeId) {
+    subnavLinks.forEach((link) => {
+      const isActive = link.getAttribute('data-subnav-link') === activeId;
+      link.classList.toggle('bg-[hsl(var(--primary)/0.13)]', isActive);
+      link.classList.toggle('text-[hsl(var(--primary))]', isActive);
+      link.classList.toggle('border-[hsl(var(--primary)/0.3)]', isActive);
+      link.classList.toggle('pure-muted-fg', !isActive);
+      link.classList.toggle('border-transparent', !isActive);
+    });
+  }
+
+  if (sectionEls.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSubnav(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -65% 0px' }
+    );
+    sectionEls.forEach((sec) => observer.observe(sec));
+  }
+
+  // 3. Full-Article Reader Modal
+  const modal = document.getElementById('article-reader-modal');
+  const panel = document.getElementById('reader-panel');
+  const readerScroll = document.getElementById('reader-scroll');
+  const readerCategory = document.getElementById('reader-category');
+  const readerTitle = document.getElementById('reader-title');
+  const readerContent = document.getElementById('reader-content');
+  const readerPermalink = document.getElementById('reader-permalink');
+  const readerClose = document.getElementById('reader-close');
+  const readerPrev = document.getElementById('reader-prev');
+  const readerNext = document.getElementById('reader-next');
+  const readerPrevLabel = document.getElementById('reader-prev-label');
+  const readerNextLabel = document.getElementById('reader-next-label');
+
+  let currentArticleId = null;
+
+  function openArticle(id) {
+    const meta = readerMetaMap[id];
+    const tpl = document.getElementById(`tpl-article-${id}`);
+    if (!meta || !tpl || !modal || !readerContent) return;
+
+    currentArticleId = id;
+    if (readerCategory) readerCategory.textContent = meta.category;
+    if (readerTitle) readerTitle.textContent = meta.title;
+    if (readerPermalink) readerPermalink.setAttribute('href', meta.permalink);
+
+    readerContent.innerHTML = '';
+    readerContent.appendChild(tpl.content.cloneNode(true));
+    if (readerScroll) readerScroll.scrollTop = 0;
+
+    const idx = articleOrder.indexOf(id);
+    const prevId = articleOrder[(idx - 1 + articleOrder.length) % articleOrder.length];
+    const nextId = articleOrder[(idx + 1) % articleOrder.length];
+    if (readerPrev) readerPrev.dataset.targetId = prevId;
+    if (readerNext) readerNext.dataset.targetId = nextId;
+    if (readerPrevLabel) readerPrevLabel.textContent = readerMetaMap[prevId]?.title || '上一篇';
+    if (readerNextLabel) readerNextLabel.textContent = readerMetaMap[nextId]?.title || '下一篇';
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeReader() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    currentArticleId = null;
+    if (lb && lb.classList.contains('hidden')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.querySelectorAll('[data-open-article]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-open-article');
+      if (id) openArticle(id);
+    });
+  });
+
+  readerClose?.addEventListener('click', closeReader);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeReader();
+  });
+  panel?.addEventListener('click', (e) => e.stopPropagation());
+
+  readerPrev?.addEventListener('click', () => {
+    const target = readerPrev.dataset.targetId;
+    if (target) openArticle(target);
+  });
+  readerNext?.addEventListener('click', () => {
+    const target = readerNext.dataset.targetId;
+    if (target) openArticle(target);
+  });
+
+  // 4. Universal Image Zoom Lightbox
+  const lb = document.getElementById('media-lightbox');
+  const lbImg = document.getElementById('mlb-img');
+  const lbCaption = document.getElementById('mlb-caption');
+  const lbClose = document.getElementById('mlb-close');
+
+  function openLightbox(src, alt, caption) {
+    if (!lb || !lbImg || !lbCaption) return;
+    lbImg.setAttribute('src', src);
+    lbImg.setAttribute('alt', alt || '');
+    lbCaption.textContent = caption || '';
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+    if (!currentArticleId) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest('[data-zoom-src]');
+    if (!trigger) return;
+    const src = trigger.getAttribute('data-zoom-src');
+    if (!src) return;
+    openLightbox(
+      src,
+      trigger.getAttribute('data-zoom-alt') || '',
+      trigger.getAttribute('data-zoom-caption') || ''
+    );
+  });
+
+  lb?.addEventListener('click', closeLightbox);
+  lbClose?.addEventListener('click', closeLightbox);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lb && !lb.classList.contains('hidden')) {
+        closeLightbox();
+      } else if (modal && !modal.classList.contains('hidden')) {
+        closeReader();
+      }
+    } else if (currentArticleId && lb?.classList.contains('hidden')) {
+      if (e.key === 'ArrowLeft' && readerPrev?.dataset.targetId) {
+        openArticle(readerPrev.dataset.targetId);
+      } else if (e.key === 'ArrowRight' && readerNext?.dataset.targetId) {
+        openArticle(readerNext.dataset.targetId);
+      }
+    }
   });
 </script>
